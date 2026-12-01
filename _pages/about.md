@@ -17,5 +17,3 @@ Glioblastoma (GBM) presents a formidable challenge in oncology due to its aggres
 In this study, we analyzed publicly available GBM ST datasets to map the regulatory landscape and ligand-receptor interactions within the GBM TME. We provide access to predicted transcription factor and pathway activities, as well as ligand and receptor expression across samples. Our resource holds great promise for enhancing our understanding of GBM biology, identifying novel therapeutic targets, and ultimately improving treatment strategies and patient outcomes for this devastating disease.
 
 {% include figure.liquid path="assets/img/graphical_abstract.png" class="img-fluid rounded z-depth-1" zoomable=true caption="Graphical abstract: spatial transcriptomic profiling of GBM tumors (N = 26), computational mapping of TF, pathway and drug sensitivity activity, and multi-sample analysis." %}
-
-**Explore the data:**
