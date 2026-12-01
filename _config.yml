@@ -19,8 +19,8 @@ lang: en
 icon: 🧠
 apple_touch_icon:
 
-url: https://spatialGBMprototype.github.io
-baseurl:
+url: https://avacarragher.github.io
+baseurl: /SpatialGBM
 last_updated: false
 impressum_path:
 back_to_top: true
