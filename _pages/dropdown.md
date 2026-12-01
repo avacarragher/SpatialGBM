@@ -9,5 +9,5 @@ children:
     permalink: /books/
   - title: divider
   - title: Gene Expression Maps
-    permalink: /blog/
+    permalink: /repositories/
 ---
