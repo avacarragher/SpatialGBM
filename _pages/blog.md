@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /blog/
-title: blog
+title: Dataset Explorer
 nav: true
 nav_order: 1
 pagination:
