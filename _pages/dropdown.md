@@ -1,13 +1,13 @@
 ---
 layout: page
-title: submenus
+title: Analysis of Individual Samples
 nav: true
 nav_order: 8
 dropdown: true
 children:
-  - title: bookshelf
+  - title: Sample Explorer
     permalink: /books/
   - title: divider
-  - title: blog
+  - title: Gene Expression Maps
     permalink: /blog/
 ---
