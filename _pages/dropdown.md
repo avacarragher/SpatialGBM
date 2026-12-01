@@ -10,4 +10,7 @@ children:
   - title: divider
   - title: Gene Expression Maps
     permalink: /repositories/
+  - title: divider
+  - title: TF Activity Maps
+    permalink: /TF-activity-maps/
 ---
