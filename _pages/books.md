@@ -1,6 +1,6 @@
 ---
 layout: book-shelf
-title: bookshelf
+title: Sample Explorer
 permalink: /books/
 nav: false
 collection: books
