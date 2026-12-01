@@ -18,4 +18,3 @@ In this study, we analyzed publicly available GBM ST datasets to map the regulat
 
 {% include figure.liquid path="assets/img/graphical_abstract.png" class="img-fluid rounded z-depth-1" zoomable=true caption="Graphical abstract: spatial transcriptomic profiling of GBM tumors (N = 26), computational mapping of TF, pathway and drug sensitivity activity, and multi-sample analysis." %}
 
-**Explore the data:** [The Human Spatial Atlas of GBM](https://spatialgbm.streamlit.app/)
