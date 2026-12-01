@@ -19,7 +19,7 @@ Glioblastoma (GBM) presents a formidable challenge in oncology due to its aggres
 </div>
 
 <div style="max-width:930px; margin:30px auto;">
-{% include figure.liquid path="assets/img/graphical_abstract.png" class="img-fluid rounded" zoomable=true %}
+{% include figure.liquid path="assets/img/GLBGV_1_Graphical_Abstract_22_Aug_2025_clipped_44a430.png" class="img-fluid rounded" zoomable=true %}
 </div>
 
 <div style="text-align:center; max-width:760px; margin:0 auto 60px;">
