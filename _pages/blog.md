@@ -18,16 +18,20 @@ pagination:
 
 <div class="post">
 
-{% assign blog_name_size = site.blog_name | size %}
-{% assign blog_description_size = site.blog_description | size %}
+<div class="header-bar">
+  <h1>Dataset Explorer</h1>
+  <p class="explorer-intro">Explore samples by searching for specific entries. For individual samples, you will find clinical information, H&amp;E stained images, metaprogram annotations, spatial mRNA expression, transcription factor (TF) and pathway activity visualizations as well as TF-pathway-ligand-receptor correlation heatmaps. For multiple samples, we offer comparative analysis for TF/pathway metaprogram associations and single gene expression correlations with TF and pathway activity across the samples.</p>
+</div>
 
-{% if blog_name_size > 0 or blog_description_size > 0 %}
-
-  <div class="header-bar">
-    <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
-  </div>
-  {% endif %}
+<style>
+  .explorer-intro {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 75ch;
+    margin: 0 auto;
+    opacity: .85;
+  }
+</style>
 
 {% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
 
