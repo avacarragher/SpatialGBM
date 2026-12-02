@@ -1,6 +1,6 @@
 ---
 layout: default
-permalink: /blog/
+permalink: /dataset_explorer/
 title: Dataset Explorer
 nav: true
 nav_order: 1
