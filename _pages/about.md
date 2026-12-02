@@ -1,10 +1,18 @@
 ---
-layout: page
-permalink: /dataset_explorer/
-title: Dataset Explorer
-nav: true
+layout: about
+title: Home
+permalink: /
+
+selected_papers: false
+social: false
+announcements:
+  enabled: false
+latest_posts:
+  enabled: false
+nav: false
 nav_order: 1
 ---
+
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
 
