@@ -26,7 +26,7 @@ profiles:
     image: prof_pic.jpg
     content: about_matthew.md
     image_circular: false # crops the image to make it circular
-    - align: left
+  - align: left
     image: prof_pic.jpg
     content: about_xiaojun.md
     image_circular: false # crops the image to make it circular
