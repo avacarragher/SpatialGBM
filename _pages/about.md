@@ -2,7 +2,6 @@
 layout: about
 title: Home
 permalink: /
-subtitle: A resource for exploring spatial regulation in glioblastoma
 
 selected_papers: false
 social: false
@@ -30,12 +29,12 @@ nav_order: 1
   }
   .navbar { box-shadow: none; border-bottom: 1px solid #cfcfcf; }
   .navbar .nav-link { color: #000 !important; font-size: 0.95rem; }
-  .navbar .nav-item.active .nav-link { font-weight: 700; }
+  .navbar .nav-item.active .nav-link { font-weight: 600; }
 
   .gbm-title {
     text-align: center;
-    font-weight: 800;
-    font-weight: 700;
+    font-weight: 600;
+    font-weight: 500;
     font-size: 2.6rem;
     line-height: 1.2;
     max-width: 760px;
@@ -43,7 +42,7 @@ nav_order: 1
   @media (max-width: 600px) { .gbm-title { font-size: 1.8rem; } }
 </style>
 
-{% include figure.liquid path="assets/img/graphical_abstract.png" class="img-fluid rounded z-depth-1" zoomable=true caption="Graphical abstract: spatial transcriptomic profiling of GBM tumors (N = 26), computational mapping of TF, pathway and drug sensitivity activity, and multi-sample analysis." %}
+
 <h1 class="gbm-title">Spatial Regulatory Landscape of Glioblastoma Tumor Microenvironment</h1>
 
 <p class="gbm-text">
