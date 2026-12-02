@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: about
 title: Home
 permalink: /
 
@@ -9,10 +9,9 @@ announcements:
   enabled: false
 latest_posts:
   enabled: false
-nav: true
+nav: false
 nav_order: 1
 ---
-
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
 
