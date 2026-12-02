@@ -6,8 +6,7 @@ title: Spatial GBM
 first_name: Spatial Regulatory Landscape of Glioblastoma Tumor Microenvironment
 middle_name:
 last_name:
-contact_note: >
-  Human Spatial Atlas of GBM: https://spatialgbm.streamlit.app/
+contact_note:
 description: >
   An interactive resource mapping transcription factor, pathway, and ligand-receptor
   activity across glioblastoma spatial transcriptomics samples.
@@ -19,8 +18,8 @@ lang: en
 icon: 🧠
 apple_touch_icon:
 
-url: https://spatialGBMprototype.github.io
-baseurl:
+url: https://avacarragher.github.io
+baseurl: /SpatialGBM
 last_updated: false
 impressum_path:
 back_to_top: true
