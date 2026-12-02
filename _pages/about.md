@@ -1,15 +1,8 @@
 ---
-layout: about
-title: Home
-permalink: /
-
-selected_papers: false
-social: false
-announcements:
-  enabled: false
-latest_posts:
-  enabled: false
-nav: false
+layout: page
+permalink: /dataset_explorer/
+title: Dataset Explorer
+nav: true
 nav_order: 1
 ---
 <style>
