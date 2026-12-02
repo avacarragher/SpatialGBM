@@ -12,7 +12,7 @@ Explore samples by searching for specific entries. For individual samples, you w
 <div style="border:1px solid var(--global-divider-color,#ddd);border-radius:10px;overflow-x:auto;margin:0 40px;">
 <table cellpadding="12" style="border-collapse:collapse;width:100%;margin:0;">
 <thead>
-<tr style="background:var(--global-theme-color,#b509ac);color:#fff;"><th align="left">Sample</th><th align="left">Description</th><th align="left">Region</th><th align="left">IDH status</th><th align="left">Grade</th><th align="left">MGMT status</th><th align="left">Location</th><th align="left">Sex</th><th align="left">Age</th><th align="left">Category</th></tr>
+<tr style="background:#eeeeee;color:#222;"><th align="left">Sample</th><th align="left">Description</th><th align="left">Region</th><th align="left">IDH status</th><th align="left">Grade</th><th align="left">MGMT status</th><th align="left">Location</th><th align="left">Sex</th><th align="left">Age</th><th align="left">Category</th></tr>
 </thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--global-divider-color,#ddd);"><td><strong>UKF243</strong></td><td>55-year-old female, frontal tumor</td><td>tumor</td><td>IDH WT</td><td>Not available</td><td>Not available</td><td>frontal</td><td>Female</td><td>55</td><td>Discovery</td></tr>
