@@ -9,3 +9,5 @@ Explore samples by searching for specific entries. For individual samples, you w
 
 **What is this page?** A list of the brain tumor samples in this study, for researchers, clinicians, students and anyone curious. Click **Analysis** next to a sample to see its patient details, microscope images, and maps of gene activity. No science background is needed.
 
+| Analysis | Sample | Description | Region | IDH status | Grade | MGMT status | Location | Sex | Age | Category |
+|---|---|---|---|---|---|---|---|---|---|---|
