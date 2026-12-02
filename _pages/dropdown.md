@@ -12,5 +12,14 @@ children:
     permalink: /repositories/
   - title: divider
   - title: TF Activity Maps
-    permalink: /TF-activity-maps/
+    permalink: /TF_activity_maps/
+  - title: divider
+  - title: Pathway Activity Maps
+    permalink: /pathway_activity_maps/
+  - title: divider
+  - title: Drug2Cell Score Maps
+    permalink: /drug2cell_score_maps/
+  - title: divider
+  - title: Metaprogram-Associated Features
+    permalink: /metaprogram-associated_features/
 ---
