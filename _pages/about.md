@@ -1,6 +1,5 @@
 ---
 layout: about
-layout: plain
 title: Home
 permalink: /
 subtitle: A resource for exploring spatial regulation in glioblastoma
