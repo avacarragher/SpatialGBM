@@ -6,10 +6,10 @@ nav_order: 8
 dropdown: true
 children:
   - title: Sample Explorer
-    permalink: /books/
+    permalink: /sample_explorer/
   - title: divider
   - title: Gene Expression Maps
-    permalink: /repositories/
+    permalink: /gene_expression_maps/
   - title: divider
   - title: TF Activity Maps
     permalink: /TF_activity_maps/
