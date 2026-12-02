@@ -9,7 +9,21 @@ Explore samples by searching for specific entries. For individual samples, you w
 
 **What is this page?** A list of the brain tumor samples in this study, for researchers, clinicians, students and anyone curious. Click **Analysis** next to a sample to see its patient details, microscope images, and maps of gene activity. No science background is needed.
 
-<table class="table table-bordered">
+<style>
+  .sample-table, .sample-table th, .sample-table td {
+    border: 1px solid #999;
+    border-collapse: collapse;
+  }
+  .sample-table th, .sample-table td {
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .sample-table th {
+    background: #f0f0f0;
+  }
+</style>
+
+<table class="sample-table">
 <thead>
 <tr><th>Sample</th><th>Description</th><th>Region</th><th>IDH status</th><th>Grade</th><th>MGMT status</th><th>Location</th><th>Sex</th><th>Age</th><th>Category</th></tr>
 </thead>
