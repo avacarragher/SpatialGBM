@@ -60,7 +60,7 @@ In this study, we analyzed publicly available GBM ST datasets to map the regulat
 <h1 class="gbm-title">Spatial Regulatory Landscape of Glioblastoma Tumor Microenvironment</h1>
 
 <p class="gbm-text">
-Glioblastoma (GBM) presents a formidable challenge in oncology due to its aggressive nature and limited treatment options. The tumor microenvironment (TME) plays a crucial role in shaping cancer phenotypes, including proliferation, invasion, metastasis, and drug resistance. Spatial transcriptomics (ST) technologies provide a promising approach to unravel the complex interactions between tumor cells and their microenvironment. In GBM, the interplay between tumor cells and the immune microenvironment significantly influences disease outcomes.
+Glioblastoma (GBM) presents a formidable challenge in oncology due to its aggressive nature and limited treatment options. The tumor microenvironment (TME) plays a crucial role in shaping cancer phenotypes, including proliferation, invasion, metastasis, and drug resistance. Spatial transcriptomics (ST) technologies provide a promising approach to unravel the complex interactions between tumor cells and their microenvironment. In GBM, the interplay between tumor cells and the immune microenvironment significantly influences disease 
 </p>
 
 <div class="gbm-figure">
