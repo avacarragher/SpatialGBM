@@ -1,5 +1,5 @@
 ---
-layout: plain
+layout: page
 permalink: /dataset_explorer/
 title: Dataset Explorer
 nav: true
