@@ -1,5 +1,5 @@
 ---
-layout: about
+layout: page
 title: Home
 permalink: /
 
@@ -9,7 +9,7 @@ announcements:
   enabled: false
 latest_posts:
   enabled: false
-nav: false
+nav: true
 nav_order: 1
 ---
 
