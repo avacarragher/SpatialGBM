@@ -2,9 +2,12 @@
 layout: profiles
 permalink: /contact/
 title: Contact
-description: **The Department of Biomedical Informatics (DBMI
-University of Pittsburgh School of Medicine 
-3422 Forbes Ave, Pittsburgh PA 15213**
+description: |
+  <strong>
+    The Department of Biomedical Informatics (DBMI)<br>
+    University of Pittsburgh School of Medicine<br>
+    3422 Forbes Ave, Pittsburgh PA 15213
+  </strong>
 nav: false
 nav_order: 7
 
