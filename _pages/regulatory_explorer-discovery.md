@@ -5,4 +5,233 @@ permalink: /regulatory_explorer-discovery/
 nav: false
 ---
 
-> add here
+
+<div class="regulatory-discovery">
+
+  <p>
+    Explore spatial correlations between ligand expression,
+    receptor expression, transcription factor activities,
+    and pathway activities across discovery glioblastoma samples.
+    Interactive clustered heatmaps display Pearson correlation
+    coefficients, helping identify intercellular signaling and
+    regulatory interactions across tumors.
+  </p>
+
+  <p>
+    Select a gene, transcription factor, pathway, or drug below
+    to explore its spatial correlations.
+  </p>
+
+  <hr>
+
+  <style>
+    .regulatory-discovery .selector-section {
+      margin: 30px 0;
+    }
+
+    .regulatory-discovery h3 {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .regulatory-discovery select {
+      width: 100%;
+      max-width: 600px;
+      padding: 10px;
+      margin: 0 auto 20px;
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: white;
+      font-size: 15px;
+    }
+
+    .regulatory-discovery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .regulatory-discovery .plot-error {
+      text-align: center;
+      color: #a33;
+    }
+  </style>
+
+  <div class="selector-section">
+    <h3>Transcription Factor (TF) Correlation</h3>
+    <select id="tf-select">
+      <option>Loading transcription factors...</option>
+    </select>
+    <img id="tf-plot" alt="TF correlation heatmap">
+    <p id="tf-error" class="plot-error" hidden>
+      Heatmap unavailable for this selection.
+    </p>
+  </div>
+
+  <hr>
+
+  <div class="selector-section">
+    <h3>Pathway Correlation</h3>
+    <select id="pathway-select">
+      <option>Loading pathways...</option>
+    </select>
+    <img id="pathway-plot" alt="Pathway correlation heatmap">
+    <p id="pathway-error" class="plot-error" hidden>
+      Heatmap unavailable for this selection.
+    </p>
+  </div>
+
+  <hr>
+
+  <div class="selector-section">
+    <h3>Drug Correlation</h3>
+    <select id="drug-select">
+      <option>Loading drugs...</option>
+    </select>
+    <img id="drug-plot" alt="Drug correlation heatmap">
+    <p id="drug-error" class="plot-error" hidden>
+      Heatmap unavailable for this selection.
+    </p>
+  </div>
+
+  <hr>
+
+  <div class="selector-section">
+    <h3>Gene Correlation</h3>
+    <select id="gene-select">
+      <option>Loading genes...</option>
+    </select>
+    <img id="gene-plot" alt="Gene correlation heatmap">
+    <p id="gene-error" class="plot-error" hidden>
+      Heatmap unavailable for this selection.
+    </p>
+  </div>
+
+</div>
+
+<script>
+(async function () {
+
+  const DATA =
+    "https://raw.githubusercontent.com/osmanbeyoglulab/gbm_website/main/text_files/";
+
+  const GBM =
+    "https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data/main/";
+
+  const GBM_V2 =
+    "https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main/";
+
+  async function loadList(file) {
+    const response = await fetch(DATA + file);
+
+    if (!response.ok) {
+      throw new Error("Could not load " + file);
+    }
+
+    const text = await response.text();
+
+    return text.split(/\r?\n/)
+      .map(item => item.trim())
+      .filter(Boolean);
+  }
+
+  function setupSelector(selectId, items, plotId, errorId, imageUrl, displayDrug = false) {
+
+    const selector = document.getElementById(selectId);
+    const plot = document.getElementById(plotId);
+    const error = document.getElementById(errorId);
+
+    selector.innerHTML = "";
+
+    items.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item;
+      option.textContent = displayDrug
+        ? item.replace(/_/g, "|")
+        : item;
+      selector.appendChild(option);
+    });
+
+    function updatePlot() {
+      const selected = selector.value;
+
+      error.hidden = true;
+      plot.hidden = false;
+      plot.src = imageUrl(selected);
+    }
+
+    plot.onerror = function () {
+      plot.hidden = true;
+      error.hidden = false;
+    };
+
+    selector.addEventListener("change", updatePlot);
+
+    updatePlot();
+  }
+
+  try {
+
+    const [tfList, pathwayList, drugList, geneList] =
+      await Promise.all([
+        loadList("correlation_per_tf_names_ravi.csv"),
+        loadList("correlation_per_pathway_names.txt"),
+        loadList("correlation_per_drug_names_ravi.csv"),
+        loadList("correlation_per_gene_names.txt")
+      ]);
+
+    setupSelector(
+      "tf-select",
+      tfList,
+      "tf-plot",
+      "tf-error",
+      item => GBM_V2 +
+        "correlation_ravi/corr_with_tf/" +
+        encodeURIComponent(item) + ".png"
+    );
+
+    setupSelector(
+      "pathway-select",
+      pathwayList,
+      "pathway-plot",
+      "pathway-error",
+      item => GBM +
+        "corr_with_pathway2/" +
+        encodeURIComponent(item) + ".png"
+    );
+
+    setupSelector(
+      "drug-select",
+      drugList,
+      "drug-plot",
+      "drug-error",
+      item => GBM_V2 +
+        "correlation_ravi/corr_with_drug/" +
+        encodeURIComponent(item) + ".png",
+      true
+    );
+
+    setupSelector(
+      "gene-select",
+      geneList,
+      "gene-plot",
+      "gene-error",
+      item => GBM +
+        "corr_with_gene2/" +
+        encodeURIComponent(item) + ".png"
+    );
+
+  } catch (error) {
+    console.error("Could not load discovery data:", error);
+
+    document.querySelector(".regulatory-discovery").insertAdjacentHTML(
+      "beforeend",
+      '<p class="plot-error">Unable to load the analysis options. Please refresh the page or try again later.</p>'
+    );
+  }
+
+})();
+</script>
