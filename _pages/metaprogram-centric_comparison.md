@@ -4,9 +4,6 @@ title: Metaprogram-Centric Comparison
 permalink: /metaprogram-centric_comparison/
 nav: false
 ---
-<h2 style="text-align: left; color: black; font-weight: 600; font-size: 20px;">
-  L-R-Pathway-TF-Drug Correlation Heatmap for Combined Cohort
-</h2>
 
 <div class="mp-comparison">
 
