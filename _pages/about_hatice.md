@@ -1,4 +1,4 @@
-**Hatice Osmanbeyoglu**
+**Hatice Osmanbeyoglu, PhD**
 
 Principal Investigator
 
