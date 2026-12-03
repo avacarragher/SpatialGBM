@@ -5,4 +5,95 @@ permalink: /metaprogram-centric_comparison/
 nav: false
 ---
 
-> add here
+
+<div class="mp-comparison">
+
+  <p>
+    Compare how regulatory features linked to transcriptional
+    metaprograms vary across multiple discovery glioblastoma samples.
+  </p>
+
+  <ul>
+    <li><strong>TF:</strong> Examine transcription factors associated
+    with each metaprogram to identify consistent or differential
+    activity across tumors.</li>
+
+    <li><strong>Pathway:</strong> Explore pathway activation linked
+    to specific metaprograms, uncovering shared or distinct
+    signaling programs.</li>
+
+    <li><strong>Drug:</strong> Assess predicted drug response
+    signatures tied to different metaprograms, highlighting
+    potential therapeutic vulnerabilities.</li>
+  </ul>
+
+  <p>
+    Use the selector below to explore regulatory patterns and
+    drug sensitivities associated with malignant and
+    non-malignant programs.
+  </p>
+
+  <hr>
+
+  <label for="metaprogram-select">
+    <strong>Select a Metaprogram:</strong>
+  </label>
+
+  <select id="metaprogram-select">
+    <option value="AC">AC</option>
+    <option value="Chromatin.Reg">Chromatin Reg</option>
+    <option value="Inflammatory.Mac">Inflammatory Mac</option>
+    <option value="Mac">Mac</option>
+    <option value="MES">MES</option>
+    <option value="MES.Ast">MES Ast</option>
+    <option value="MES.Hyp">MES Hyp</option>
+    <option value="Vasc">Vasc</option>
+    <option value="Neuron">Neuron</option>
+    <option value="NPC">NPC</option>
+    <option value="Oligo">Oligo</option>
+    <option value="OPC">OPC</option>
+    <option value="Prolif.Metab">Prolif Metab</option>
+    <option value="Reactive.Ast">Reactive Ast</option>
+  </select>
+
+  <hr>
+
+  <h3>Top TFs Across Samples</h3>
+  <img id="tf-plot" alt="Top transcription factors across samples"
+       style="width:100%; height:auto;">
+
+  <h3>Top Pathways Across Samples</h3>
+  <img id="pathway-plot" alt="Top pathways across samples"
+       style="width:100%; height:auto;">
+
+  <h3>Top Drugs Across Samples</h3>
+  <img id="drug-plot" alt="Top drugs across samples"
+       style="width:100%; height:auto;">
+
+</div>
+
+<script>
+(function () {
+  const base =
+    "https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main/";
+
+  const selector = document.getElementById("metaprogram-select");
+
+  function updatePlots() {
+    const mp = encodeURIComponent(selector.value);
+
+    document.getElementById("tf-plot").src =
+      base + "across_sample_top_transcriptions_per_metaprogram/" + mp + ".png";
+
+    document.getElementById("pathway-plot").src =
+      base + "across_sample_top_pathways_per_metaprogram/" + mp + ".png";
+
+    document.getElementById("drug-plot").src =
+      base + "across_sample_top_drugs_per_metaprogram/" + mp + ".png";
+  }
+
+  selector.addEventListener("change", updatePlots);
+  updatePlots();
+})();
+</script>
+
