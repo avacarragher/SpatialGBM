@@ -19,15 +19,15 @@ profiles:
     content: about_hatice.md
     image_circular: false # crops the image to make it circular
   - align: left
-    image: prof_pic.jpg
+   # image: prof_pic.jpg
     content: about_linan.md
-    image_circular: false # crops the image to make it circular
+   # image_circular: false # crops the image to make it circular
   - align: right
-    image: prof_pic.jpg
+   # image: prof_pic.jpg
     content: about_matthew.md
-    image_circular: false # crops the image to make it circular
+   # image_circular: false # crops the image to make it circular
   - align: left
-    image: prof_pic.jpg
+  #  image: prof_pic.jpg
     content: about_xiaojun.md
-    image_circular: false # crops the image to make it circular
+  #  image_circular: false # crops the image to make it circular
 ---
