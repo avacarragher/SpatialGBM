@@ -4,6 +4,10 @@ title: Regulatory Explorer - Validation
 permalink: /regulatory_explorer-validation/
 nav: false
 ---
+<h2 style="text-align: left; color: black; font-weight: 600; font-size: 20px;">
+  L-R-Pathway-TF-Drug Correlation Heatmap for Validation Cohort
+</h2>
+
 <div class="regulatory-validation">
 
   <p>
