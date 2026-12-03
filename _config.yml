@@ -14,10 +14,6 @@ description: >
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-  <br>
-  <a href="https://www.pitt.edu/" target="_blank">University of Pittsburgh</a> |
-  <a href="https://github.com/osmanbeyoglulab" target="_blank">GitHub</a> |
-  <a href="https://scholar.google.com/citations?user=YzCsmdgAAAAJ&hl=en&inst=7044483460239389945" target="_blank">Google Scholar</a>
 keywords: glioblastoma, spatial transcriptomics, tumor microenvironment, transcription factor activity, ligand-receptor
 lang: en
 icon: 🧠
