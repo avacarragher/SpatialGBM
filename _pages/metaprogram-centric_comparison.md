@@ -56,19 +56,25 @@ nav: false
     <option value="Reactive.Ast">Reactive Ast</option>
   </select>
 
-  <hr>
+ <hr>
 
-  <h3>Top TFs Across Samples</h3>
-  <img id="tf-plot" alt="Top transcription factors across samples"
-       style="width:100%; height:auto;">
+<h3 style="text-align: center; font-weight: bold;">
+  Top TFs Across Samples
+</h3>
+<img id="tf-plot" alt="Top transcription factors across samples"
+     style="width:100%; height:auto;">
 
-  <h3>Top Pathways Across Samples</h3>
-  <img id="pathway-plot" alt="Top pathways across samples"
-       style="width:100%; height:auto;">
+<h3 style="text-align: center; font-weight: bold;">
+  Top Pathways Across Samples
+</h3>
+<img id="pathway-plot" alt="Top pathways across samples"
+     style="width:100%; height:auto;">
 
-  <h3>Top Drugs Across Samples</h3>
-  <img id="drug-plot" alt="Top drugs across samples"
-       style="width:100%; height:auto;">
+<h3 style="text-align: center; font-weight: bold;">
+  Top Drugs Across Samples
+</h3>
+<img id="drug-plot" alt="Top drugs across samples"
+     style="width:100%; height:auto;">
 
 </div>
 
