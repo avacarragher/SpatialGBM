@@ -1,0 +1,4 @@
+metaprogram,type,feature,score,pvalue
+MP1,TF,HIF1A,0.85,1e-10
+MP1,Pathway,Hypoxia,0.80,1e-8
+MP1,Drug,Mercaptopurine,0.40,0.01

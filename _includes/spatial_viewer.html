@@ -1,0 +1,72 @@
+{% comment %}
+  Sample + feature picker showing the H&E image next to the selected spatial map.
+  Parameters:
+    include.type      image sub-folder: gene | tf | pathway | drug
+    include.features  name of the _data file holding the list (genes, tfs, pathways, drugs)
+    include.label     dropdown label shown to the user
+  Images: /assets/img/spatial/he/<SAMPLE>.png
+          /assets/img/spatial/<type>/<SAMPLE>/<FEATURE>.png
+{% endcomment %}
+{% include spatial_viewer_style.html %}
+{% assign samples = site.data.samples %}
+{% assign feats = site.data[include.features] %}
+{% assign base = '/assets/img/spatial/' | relative_url %}
+{% assign uid = include.type %}
+
+<div class="sgbm-controls">
+  <div>
+    <label for="sgbm-sample-{{ uid }}">Sample</label>
+    <select id="sgbm-sample-{{ uid }}">
+      {% for s in samples %}<option value="{{ s.id }}">{{ s.id }} - {{ s.cohort }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="sgbm-feat-{{ uid }}">{{ include.label }}</label>
+    {% if feats.size > 100 %}
+      <input id="sgbm-feat-{{ uid }}" list="sgbm-list-{{ uid }}" value="{{ feats[0] }}" autocomplete="off" placeholder="Type to search…">
+      <datalist id="sgbm-list-{{ uid }}">{% for f in feats %}<option value="{{ f }}">{% endfor %}</datalist>
+    {% else %}
+      <select id="sgbm-feat-{{ uid }}">{% for f in feats %}<option value="{{ f }}">{{ f }}</option>{% endfor %}</select>
+    {% endif %}
+  </div>
+</div>
+
+<div class="sgbm-panels">
+  <div class="sgbm-panel">
+    <h4>H&amp;E Stain</h4>
+    <img id="sgbm-he-{{ uid }}" alt="H&E stain">
+  </div>
+  <div class="sgbm-panel">
+    <h4 id="sgbm-title-{{ uid }}"></h4>
+    <div id="sgbm-msg-{{ uid }}" class="sgbm-missing" hidden></div>
+    <img id="sgbm-map-{{ uid }}" alt="Spatial map">
+  </div>
+</div>
+
+<script>
+(function () {
+  var TYPE = "{{ uid }}", BASE = "{{ base }}", FEATS = {{ feats | jsonify }};
+  var slug = function (n) { return String(n).replace(/[^A-Za-z0-9._-]/g, "_"); };
+  var sSel = document.getElementById("sgbm-sample-" + TYPE);
+  var fSel = document.getElementById("sgbm-feat-" + TYPE);
+  var he = document.getElementById("sgbm-he-" + TYPE);
+  var map = document.getElementById("sgbm-map-" + TYPE);
+  var msg = document.getElementById("sgbm-msg-" + TYPE);
+  var title = document.getElementById("sgbm-title-" + TYPE);
+
+  map.onerror = function () { map.hidden = true; msg.hidden = false; msg.textContent = "Map not available for this sample and selection."; };
+  map.onload  = function () { map.hidden = false; msg.hidden = true; };
+
+  function update() {
+    var s = sSel.value, f = fSel.value.trim();
+    he.src = BASE + "he/" + slug(s) + ".png";
+    if (FEATS.indexOf(f) === -1) { map.hidden = true; msg.hidden = false; msg.textContent = "Choose a {{ include.label | downcase }} from the list."; return; }
+    title.textContent = f + " – " + s;
+    map.src = BASE + TYPE + "/" + slug(s) + "/" + slug(f) + ".png";
+  }
+  sSel.addEventListener("change", update);
+  fSel.addEventListener("input", update);
+  fSel.addEventListener("change", update);
+  update();
+})();
+</script>

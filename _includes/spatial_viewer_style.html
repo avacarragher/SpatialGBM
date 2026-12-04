@@ -1,0 +1,30 @@
+{% comment %}
+  Shared CSS for all Spatial GBM viewers. Uses al-folio theme variables so light/dark mode keep working.
+{% endcomment %}
+<style>
+  .sgbm-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .sgbm-controls label { display:block; font-weight:600; color:var(--global-theme-color,#b509ac); margin-bottom:.25rem; }
+  .sgbm-controls select, .sgbm-controls input {
+    width:100%; padding:.5rem .75rem; border:1px solid var(--global-divider-color,#ccc); border-radius:6px;
+    background:var(--global-bg-color,#fff); color:var(--global-text-color,#000); font-size:1rem; }
+  .sgbm-panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; align-items:start; margin-bottom:2rem; }
+  .sgbm-panel { text-align:center; }
+  .sgbm-panel h3, .sgbm-panel h4 { margin-bottom:.75rem; }
+  .sgbm-panel img { max-width:100%; height:auto; border:1px solid var(--global-divider-color,#ccc); background:#fff; }
+  .sgbm-meta { list-style:none; padding:0; margin:0; text-align:left; }
+  .sgbm-meta li { margin:.7rem 0; }
+  .sgbm-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+  .sgbm-grid figure { margin:0; text-align:center; }
+  .sgbm-grid img { width:100%; height:auto; border:1px solid var(--global-divider-color,#ccc); background:#fff; }
+  .sgbm-grid figcaption { font-size:.9rem; margin-top:.25rem; }
+  .sgbm-missing { color:var(--global-text-color-light,#777); font-style:italic; padding:2rem 0; }
+  .sgbm-section { margin-top:2.5rem; }
+  .sgbm-table { width:100%; border-collapse:collapse; margin-top:1rem; }
+  .sgbm-table th, .sgbm-table td { padding:.45rem .6rem; border-bottom:1px solid var(--global-divider-color,#ddd); text-align:left; }
+  .sgbm-table th { color:var(--global-theme-color,#b509ac); }
+  .sgbm-tabs { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .sgbm-tabs button { padding:.4rem .9rem; border:1px solid var(--global-theme-color,#b509ac); border-radius:6px;
+    background:transparent; color:var(--global-theme-color,#b509ac); cursor:pointer; font-size:1rem; }
+  .sgbm-tabs button[aria-pressed="true"] { background:var(--global-theme-color,#b509ac); color:#fff; }
+  .sgbm-tabs button:focus-visible, .sgbm-controls select:focus-visible, .sgbm-controls input:focus-visible { outline:2px solid var(--global-theme-color,#b509ac); outline-offset:2px; }
+</style>

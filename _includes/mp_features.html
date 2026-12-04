@@ -1,0 +1,58 @@
+{% comment %}
+  Metaprogram-associated features: pick a metaprogram, then view its top TFs / pathways / drugs.
+  Data: _data/mp_features.csv with columns  metaprogram,type,feature,score,pvalue
+        (type must be exactly: TF, Pathway or Drug)
+{% endcomment %}
+{% include spatial_viewer_style.html %}
+{% assign mps = site.data.metaprograms %}
+
+<div class="sgbm-controls">
+  <div>
+    <label for="sgbm-mpf-mp">Metaprogram</label>
+    <select id="sgbm-mpf-mp">{% for m in mps %}<option value="{{ m }}">{{ m }}</option>{% endfor %}</select>
+  </div>
+</div>
+<div class="sgbm-tabs" id="sgbm-mpf-tabs" role="group" aria-label="Feature type">
+  <button type="button" data-type="TF" aria-pressed="true">Transcription factors</button>
+  <button type="button" data-type="Pathway" aria-pressed="false">Pathways</button>
+  <button type="button" data-type="Drug" aria-pressed="false">Drugs</button>
+</div>
+<div id="sgbm-mpf-out"></div>
+
+<script>
+(function () {
+  var ROWS = {{ site.data.mp_features | jsonify }};
+  var type = "TF";
+  var sel = document.getElementById("sgbm-mpf-mp");
+  var out = document.getElementById("sgbm-mpf-out");
+  var tabs = document.querySelectorAll("#sgbm-mpf-tabs button");
+
+  function cell(t) { var td = document.createElement("td"); td.textContent = t || ""; return td; }
+
+  function render() {
+    var rows = ROWS.filter(function (r) { return r.metaprogram === sel.value && r.type === type; });
+    out.innerHTML = "";
+    if (!rows.length) { out.innerHTML = '<p class="sgbm-missing">No features available for this selection.</p>'; return; }
+    var table = document.createElement("table");
+    table.className = "sgbm-table";
+    table.innerHTML = "<thead><tr><th>Feature</th><th>Score</th><th>P-value</th></tr></thead>";
+    var tb = document.createElement("tbody");
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.appendChild(cell(r.feature)); tr.appendChild(cell(r.score)); tr.appendChild(cell(r.pvalue));
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    out.appendChild(table);
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      type = b.getAttribute("data-type");
+      tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  sel.addEventListener("change", render);
+  render();
+})();
+</script>
