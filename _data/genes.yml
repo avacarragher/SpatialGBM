@@ -1,6 +1,0 @@
-# REPLACE with the genes offered by the Streamlit Gene Expression page (one per line).
-# Lists over 100 entries automatically become a type-to-search box.
-- EGFR
-- PDGFRA
-- GFAP
-- VEGFA
