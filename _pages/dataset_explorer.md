@@ -70,9 +70,11 @@ Explore samples by searching for specific entries. For individual samples, you w
   var tbody = document.querySelector('#samples tbody');
   var dir = 1;
   document.getElementById('q').addEventListener('input', function (e) {
-    var q = e.target.value.toLowerCase();
+    var q = e.target.value.trim().toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(^|[^a-z0-9])' + q);
     Array.from(tbody.rows).forEach(function (r) {
-      r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+      var text = Array.from(r.cells).map(function (c) { return c.textContent; }).join(' ').toLowerCase();
+      r.style.display = re.test(text) ? '' : 'none';
     });
   });
   document.querySelectorAll('#samples th').forEach(function (th, i) {
