@@ -9,6 +9,22 @@ Explore samples by searching for specific entries. For individual samples, you w
 
 **What is this page?** A list of the brain tumor samples in this study, for researchers, clinicians, students and anyone curious. Click **Analysis** next to a sample to see its patient details, microscope images, and maps of gene activity. No science background is needed.
 
+### Key
+
+<div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
+<ul style="margin:0;padding-left:1.1rem;">
+<li><strong>Region:</strong> where the tissue was taken from.</li>
+<li><strong>IDH status:</strong> whether the gene IDH (isocitrate dehydrogenase) is mutated. "WT" means wild type, so no mutation.</li>
+<li><strong>Grade:</strong> how aggressive the tumor looks. Higher means more aggressive.</li>
+<li><strong>MGMT status:</strong> whether the gene MGMT (O6-methylguanine-DNA methyltransferase) is switched off. It affects how well some treatments work.</li>
+<li><strong>Location:</strong> the brain lobe where the tumor was found.</li>
+<li><strong>Category:</strong> the study group the sample belongs to.</li>
+<li><strong>—</strong> (dash): the information was not recorded.</li>
+</ul>
+</div>
+
+<div style="height: 80px;"></div>
+
 ### Samples
 <input id="q" type="search" placeholder="Filter samples (e.g. female)" style="margin:0 0 10px;width:100%;max-width:360px;">
 <div style="border:1px solid var(--global-divider-color,#ddd);border-radius:10px;overflow-x:auto;">
@@ -89,18 +105,4 @@ Explore samples by searching for specific entries. For individual samples, you w
 })();
 </script>
 
-### Key
 
-<div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
-<ul style="margin:0;padding-left:1.1rem;">
-<li><strong>Region:</strong> where the tissue was taken from.</li>
-<li><strong>IDH status:</strong> whether the gene IDH (isocitrate dehydrogenase) is mutated. "WT" means wild type, so no mutation.</li>
-<li><strong>Grade:</strong> how aggressive the tumor looks. Higher means more aggressive.</li>
-<li><strong>MGMT status:</strong> whether the gene MGMT (O6-methylguanine-DNA methyltransferase) is switched off. It affects how well some treatments work.</li>
-<li><strong>Location:</strong> the brain lobe where the tumor was found.</li>
-<li><strong>Category:</strong> the study group the sample belongs to.</li>
-<li><strong>—</strong> (dash): the information was not recorded.</li>
-</ul>
-</div>
-
-<div style="height: 80px;"></div>
