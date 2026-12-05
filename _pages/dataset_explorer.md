@@ -23,7 +23,7 @@ Explore samples by searching for specific entries. For individual samples, you w
 </ul>
 </div>
 
-<div style="height: 80px;"></div>
+<div style="height: 20px;"></div>
 
 ### Samples
 <input id="q" type="search" placeholder="Filter samples (e.g. female)" style="margin:0 0 10px;width:100%;max-width:360px;">
