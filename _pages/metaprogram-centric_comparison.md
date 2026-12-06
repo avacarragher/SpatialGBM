@@ -103,7 +103,7 @@ nav: false
   }
 
   .download-plot:hover {
-    background-color: #003d73;
+    background-color: #A9578A;
   }
 
   .download-plot:disabled {
