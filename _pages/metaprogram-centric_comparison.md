@@ -93,7 +93,7 @@ nav: false
 </div>
 <style>
   .download-plot {
-    background-color: #00529b;
+    background-color: #C77DAB;
     color: white;
     border: none;
     padding: 10px 20px;
