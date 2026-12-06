@@ -62,6 +62,11 @@ nav: false
 </h3>
 <img id="tf-plot" alt="Top transcription factors across samples"
      style="width:100%; height:auto;">
+     <div style="text-align: center; margin: 12px 0 30px;">
+  <button class="download-plot" data-plot="tf">
+    Download TF Image (PNG)
+  </button>
+</div>
 
 <h3 style="text-align: center; font-weight: bold;">
   Top Pathways Across Samples
