@@ -10,4 +10,6 @@ children:
   - title: divider
   - title: Citation
     permalink: /citation/
+  - title: FAQ
+    permalink: /faq/
 ---
