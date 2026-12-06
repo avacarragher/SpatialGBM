@@ -1,9 +1,11 @@
+
 ---
 layout: page
 title: Regulatory Explorer - Discovery
 permalink: /regulatory_explorer-discovery/
 nav: false
 ---
+
 <h2 style="text-align: left; color: black; font-weight: 600; font-size: 20px;">
   L-R-Pathway-TF-Drug Correlation Heatmap for Discovery Cohort
 </h2>
@@ -60,6 +62,32 @@ nav: false
       text-align: center;
       color: #a33;
     }
+
+    .regulatory-discovery .download-plot {
+      background-color: #C77DAB;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+      margin: 12px 0 20px;
+    }
+
+    .regulatory-discovery .download-plot:hover {
+      background-color: #A9578A;
+    }
+
+    .regulatory-discovery .download-plot:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .regulatory-discovery .download-section {
+      text-align: center;
+    }
   </style>
 
   <div class="selector-section">
@@ -68,6 +96,13 @@ nav: false
       <option>Loading transcription factors...</option>
     </select>
     <img id="tf-plot" alt="TF correlation heatmap">
+
+    <div class="download-section">
+      <button type="button" class="download-plot" id="tf-download" disabled>
+        Download TF Image (PNG)
+      </button>
+    </div>
+
     <p id="tf-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -81,6 +116,13 @@ nav: false
       <option>Loading pathways...</option>
     </select>
     <img id="pathway-plot" alt="Pathway correlation heatmap">
+
+    <div class="download-section">
+      <button type="button" class="download-plot" id="pathway-download" disabled>
+        Download Pathway Image (PNG)
+      </button>
+    </div>
+
     <p id="pathway-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -94,6 +136,13 @@ nav: false
       <option>Loading drugs...</option>
     </select>
     <img id="drug-plot" alt="Drug correlation heatmap">
+
+    <div class="download-section">
+      <button type="button" class="download-plot" id="drug-download" disabled>
+        Download Drug Image (PNG)
+      </button>
+    </div>
+
     <p id="drug-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -107,6 +156,13 @@ nav: false
       <option>Loading genes...</option>
     </select>
     <img id="gene-plot" alt="Gene correlation heatmap">
+
+    <div class="download-section">
+      <button type="button" class="download-plot" id="gene-download" disabled>
+        Download Gene Image (PNG)
+      </button>
+    </div>
+
     <p id="gene-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -140,11 +196,20 @@ nav: false
       .filter(Boolean);
   }
 
-  function setupSelector(selectId, items, plotId, errorId, imageUrl, displayDrug = false) {
+  function setupSelector(
+    selectId,
+    items,
+    plotId,
+    errorId,
+    imageUrl,
+    downloadId,
+    displayDrug = false
+  ) {
 
     const selector = document.getElementById(selectId);
     const plot = document.getElementById(plotId);
     const error = document.getElementById(errorId);
+    const downloadButton = document.getElementById(downloadId);
 
     selector.innerHTML = "";
 
@@ -162,15 +227,69 @@ nav: false
 
       error.hidden = true;
       plot.hidden = false;
+      downloadButton.disabled = true;
+
       plot.src = imageUrl(selected);
     }
+
+    plot.onload = function () {
+      downloadButton.disabled = false;
+    };
 
     plot.onerror = function () {
       plot.hidden = true;
       error.hidden = false;
+      downloadButton.disabled = true;
     };
 
     selector.addEventListener("change", updatePlot);
+
+    downloadButton.addEventListener("click", async function () {
+
+      const originalText = downloadButton.textContent;
+
+      try {
+        downloadButton.disabled = true;
+        downloadButton.textContent = "Downloading...";
+
+        const response = await fetch(plot.src);
+
+        if (!response.ok) {
+          throw new Error("Could not retrieve image: " + response.status);
+        }
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = objectUrl;
+
+        const safeName = selector.value.replace(/[^\w.-]+/g, "_");
+
+        link.download = selectId.replace("-select", "") +
+          "_" + safeName + ".png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function () {
+          URL.revokeObjectURL(objectUrl);
+        }, 2000);
+
+      } catch (downloadError) {
+        console.error("Image download error:", downloadError);
+        alert("Download failed: " + downloadError.message);
+
+      } finally {
+        downloadButton.disabled = false;
+        downloadButton.textContent = originalText;
+
+        if (plot.hidden) {
+          downloadButton.disabled = true;
+        }
+      }
+    });
 
     updatePlot();
   }
@@ -192,7 +311,8 @@ nav: false
       "tf-error",
       item => GBM_V2 +
         "correlation_ravi/corr_with_tf/" +
-        encodeURIComponent(item) + ".png"
+        encodeURIComponent(item) + ".png",
+      "tf-download"
     );
 
     setupSelector(
@@ -202,7 +322,8 @@ nav: false
       "pathway-error",
       item => GBM +
         "corr_with_pathway2/" +
-        encodeURIComponent(item) + ".png"
+        encodeURIComponent(item) + ".png",
+      "pathway-download"
     );
 
     setupSelector(
@@ -213,6 +334,7 @@ nav: false
       item => GBM_V2 +
         "correlation_ravi/corr_with_drug/" +
         encodeURIComponent(item) + ".png",
+      "drug-download",
       true
     );
 
@@ -223,7 +345,8 @@ nav: false
       "gene-error",
       item => GBM +
         "corr_with_gene2/" +
-        encodeURIComponent(item) + ".png"
+        encodeURIComponent(item) + ".png",
+      "gene-download"
     );
 
   } catch (error) {
