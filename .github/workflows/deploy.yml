@@ -62,6 +62,8 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Check website size
+        run: du -sh _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
