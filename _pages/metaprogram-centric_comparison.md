@@ -137,6 +137,7 @@ const plots = {
   drug: "across_sample_top_drugs_per_metaprogram"
 };
 
+
 async function downloadImage(type) {
   const button = document.querySelector(
     '.download-plot[data-plot="' + type + '"]'
@@ -144,17 +145,24 @@ async function downloadImage(type) {
 
   const originalText = button.textContent;
 
+  const folders = {
+    tf: "across_sample_top_transcriptions_per_metaprogram",
+    pathway: "across_sample_top_pathways_per_metaprogram",
+    drug: "across_sample_top_drugs_per_metaprogram"
+  };
+
   try {
     button.disabled = true;
     button.textContent = "Downloading...";
 
-    const mp = encodeURIComponent(selector.value);
-    const imageUrl = base + plots[type] + "/" + mp + ".png";
+    const mp = selector.value;
+    const imageUrl = base + folders[type] + "/" +
+      encodeURIComponent(mp) + ".png";
 
     const response = await fetch(imageUrl);
 
     if (!response.ok) {
-      throw new Error("Image download failed");
+      throw new Error("Could not retrieve image: " + response.status);
     }
 
     const blob = await response.blob();
@@ -162,19 +170,19 @@ async function downloadImage(type) {
 
     const link = document.createElement("a");
     link.href = objectUrl;
-    link.download = type + "_" + selector.value + ".png";
+    link.download = type + "_" + mp + ".png";
 
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(function() {
+    window.setTimeout(function() {
       URL.revokeObjectURL(objectUrl);
-    }, 1000);
+    }, 2000);
 
   } catch (error) {
-    alert("Unable to download image. Please try again.");
-    console.error(error);
+    console.error("Image download error:", error);
+    alert("Download failed: " + error.message);
 
   } finally {
     button.disabled = false;
