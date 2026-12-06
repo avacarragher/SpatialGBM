@@ -36,7 +36,7 @@ Find answers to frequently asked questions about SpatialGBM,
 our datasets, analytical tools, and research resources.
 </p>
 
-<h2>General Questions</h2>
+### General Questions
 
 <details class="faq-item">
   <summary>What is SpatialGBM?</summary>
@@ -48,7 +48,7 @@ our datasets, analytical tools, and research resources.
   <p>SpatialGBM is designed for researchers, clinicians, students, and anyone interested in glioblastoma research.</p>
 </details>
 
-<h2>Data and Analysis</h2>
+### Data and Analysis
 
 <details class="faq-item">
   <summary>How can I explore individual samples?</summary>
@@ -65,7 +65,7 @@ our datasets, analytical tools, and research resources.
   <p>Visit the Dataset Explorer page for available clinical and sample information.</p>
 </details>
 
-<h2>Citations and Support</h2>
+### Citations and Support
 
 <details class="faq-item">
   <summary>How should I cite SpatialGBM?</summary>
