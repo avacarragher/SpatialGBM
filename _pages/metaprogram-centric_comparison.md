@@ -73,12 +73,22 @@ nav: false
 </h3>
 <img id="pathway-plot" alt="Top pathways across samples"
      style="width:100%; height:auto;">
+     <div style="text-align: center; margin: 12px 0 30px;">
+  <button class="download-plot" data-plot="pathway">
+    Download Pathway Image (PNG)
+  </button>
+</div>
 
 <h3 style="text-align: center; font-weight: bold;">
   Top Drugs Across Samples
 </h3>
 <img id="drug-plot" alt="Top drugs across samples"
      style="width:100%; height:auto;">
+     <div style="text-align: center; margin: 12px 0 30px;">
+  <button class="download-plot" data-plot="drug">
+    Download Drug Image (PNG)
+  </button>
+</div>
 
 </div>
 
