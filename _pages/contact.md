@@ -11,21 +11,13 @@ profiles:
   # and create one content file for each profile inside _pages/
   - content: contact_location.md
   - align: right
-    image: hatice.jpg
     content: about_hatice.md
-    image_circular: false # crops the image to make it circular
   - align: left
-   # image: prof_pic.jpg
     content: about_linan.md
-   # image_circular: false # crops the image to make it circular
   - align: right
-   # image: prof_pic.jpg
     content: about_matthew.md
-   # image_circular: false # crops the image to make it circular
   - align: left
-  #  image: prof_pic.jpg
     content: about_xiaojun.md
-  #  image_circular: false # crops the image to make it circular
 ---
 <div style="padding: 25px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 30px;">
 
