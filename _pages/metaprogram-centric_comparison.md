@@ -1,4 +1,3 @@
-
 ---
 layout: page
 title: Metaprogram-Centric Comparison
@@ -56,64 +55,27 @@ nav: false
     <option value="Reactive.Ast">Reactive Ast</option>
   </select>
 
-  <hr>
+ <hr>
 
-  <h3 style="text-align: center; font-weight: bold;">
-    Top TFs Across Samples
-  </h3>
+<h3 style="text-align: center; font-weight: bold;">
+  Top TFs Across Samples
+</h3>
+<img id="tf-plot" alt="Top transcription factors across samples"
+     style="width:100%; height:auto;">
 
-  <img id="tf-plot" alt="Top transcription factors across samples"
-       style="width:100%; height:auto;">
+<h3 style="text-align: center; font-weight: bold;">
+  Top Pathways Across Samples
+</h3>
+<img id="pathway-plot" alt="Top pathways across samples"
+     style="width:100%; height:auto;">
 
-  <div style="text-align: center; margin: 12px 0 30px;">
-    <button class="download-plot" data-plot="tf">
-      Download TF Image (PNG)
-    </button>
-  </div>
-
-  <h3 style="text-align: center; font-weight: bold;">
-    Top Pathways Across Samples
-  </h3>
-
-  <img id="pathway-plot" alt="Top pathways across samples"
-       style="width:100%; height:auto;">
-
-  <div style="text-align: center; margin: 12px 0 30px;">
-    <button class="download-plot" data-plot="pathway">
-      Download Pathway Image (PNG)
-    </button>
-  </div>
-
-  <h3 style="text-align: center; font-weight: bold;">
-    Top Drugs Across Samples
-  </h3>
-
-  <img id="drug-plot" alt="Top drugs across samples"
-       style="width:100%; height:auto;">
-
-  <div style="text-align: center; margin: 12px 0 30px;">
-    <button class="download-plot" data-plot="drug">
-      Download Drug Image (PNG)
-    </button>
-  </div>
+<h3 style="text-align: center; font-weight: bold;">
+  Top Drugs Across Samples
+</h3>
+<img id="drug-plot" alt="Top drugs across samples"
+     style="width:100%; height:auto;">
 
 </div>
-
-<style>
-  .download-plot {
-    background-color: #00529b;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  .download-plot:hover {
-    background-color: #003d73;
-  }
-</style>
 
 <script>
 (function () {
@@ -122,81 +84,20 @@ nav: false
 
   const selector = document.getElementById("metaprogram-select");
 
-  const plots = {
-    tf: {
-      folder: "across_sample_top_transcriptions_per_metaprogram",
-      imageId: "tf-plot"
-    },
-    pathway: {
-      folder: "across_sample_top_pathways_per_metaprogram",
-      imageId: "pathway-plot"
-    },
-    drug: {
-      folder: "across_sample_top_drugs_per_metaprogram",
-      imageId: "drug-plot"
-    }
-  };
-
-  function getImageUrl(type) {
-    const mp = encodeURIComponent(selector.value);
-    return base + plots[type].folder + "/" + mp + ".png";
-  }
-
   function updatePlots() {
-    Object.keys(plots).forEach(function (type) {
-      document.getElementById(plots[type].imageId).src =
-        getImageUrl(type);
-    });
+    const mp = encodeURIComponent(selector.value);
+
+    document.getElementById("tf-plot").src =
+      base + "across_sample_top_transcriptions_per_metaprogram/" + mp + ".png";
+
+    document.getElementById("pathway-plot").src =
+      base + "across_sample_top_pathways_per_metaprogram/" + mp + ".png";
+
+    document.getElementById("drug-plot").src =
+      base + "across_sample_top_drugs_per_metaprogram/" + mp + ".png";
   }
-
-  async function downloadImage(type) {
-    const button = document.querySelector(
-      '.download-plot[data-plot="' + type + '"]'
-    );
-
-    const originalText = button.textContent;
-
-    try {
-      button.disabled = true;
-      button.textContent = "Downloading...";
-
-      const response = await fetch(getImageUrl(type));
-
-      if (!response.ok) {
-        throw new Error("Image could not be downloaded.");
-      }
-
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = objectUrl;
-      link.download = type + "_" + selector.value + ".png";
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      URL.revokeObjectURL(objectUrl);
-
-    } catch (error) {
-      alert("Unable to download this image. Please try again.");
-      console.error(error);
-
-    } finally {
-      button.disabled = false;
-      button.textContent = originalText;
-    }
-  }
-
-  document.querySelectorAll(".download-plot").forEach(function (button) {
-    button.addEventListener("click", function () {
-      downloadImage(button.dataset.plot);
-    });
-  });
 
   selector.addEventListener("change", updatePlots);
-
   updatePlots();
 })();
 </script>
