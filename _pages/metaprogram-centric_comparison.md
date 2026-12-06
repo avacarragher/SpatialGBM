@@ -91,6 +91,26 @@ nav: false
 </div>
 
 </div>
+<style>
+  .download-plot {
+    background-color: #00529b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .download-plot:hover {
+    background-color: #003d73;
+  }
+
+  .download-plot:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+</style>
 
 <script>
 (function () {
@@ -111,7 +131,63 @@ nav: false
     document.getElementById("drug-plot").src =
       base + "across_sample_top_drugs_per_metaprogram/" + mp + ".png";
   }
+const plots = {
+  tf: "across_sample_top_transcriptions_per_metaprogram",
+  pathway: "across_sample_top_pathways_per_metaprogram",
+  drug: "across_sample_top_drugs_per_metaprogram"
+};
 
+async function downloadImage(type) {
+  const button = document.querySelector(
+    '.download-plot[data-plot="' + type + '"]'
+  );
+
+  const originalText = button.textContent;
+
+  try {
+    button.disabled = true;
+    button.textContent = "Downloading...";
+
+    const mp = encodeURIComponent(selector.value);
+    const imageUrl = base + plots[type] + "/" + mp + ".png";
+
+    const response = await fetch(imageUrl);
+
+    if (!response.ok) {
+      throw new Error("Image download failed");
+    }
+
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = type + "_" + selector.value + ".png";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(function() {
+      URL.revokeObjectURL(objectUrl);
+    }, 1000);
+
+  } catch (error) {
+    alert("Unable to download image. Please try again.");
+    console.error(error);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
+
+document.querySelectorAll(".download-plot").forEach(function(button) {
+  button.addEventListener("click", function() {
+    downloadImage(button.dataset.plot);
+  });
+});
+  
   selector.addEventListener("change", updatePlots);
   updatePlots();
 })();
