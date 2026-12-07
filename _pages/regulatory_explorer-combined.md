@@ -60,6 +60,28 @@ nav: false
       text-align: center;
       color: #a33;
     }
+    .regulatory-combined .download-plot {
+  background-color: #C77DAB;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  display: block;
+  margin: 12px auto 20px;
+}
+
+.regulatory-combined .download-plot:hover {
+  background-color: #A9578A;
+}
+
+.regulatory-combined .download-plot:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
   </style>
 
   <div class="selector-section">
@@ -68,6 +90,7 @@ nav: false
       <option>Loading transcription factors...</option>
     </select>
     <img id="combined-tf-plot" alt="Combined TF correlation heatmap">
+    <button class="download-plot" data-plot="combined-tf">Download Image (PNG)</button>
     <p id="combined-tf-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -81,6 +104,7 @@ nav: false
       <option>Loading pathways...</option>
     </select>
     <img id="combined-pathway-plot" alt="Combined pathway correlation heatmap">
+    <button class="download-plot" data-plot="combined-pathway">Download Image (PNG)</button>
     <p id="combined-pathway-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -94,6 +118,7 @@ nav: false
       <option>Loading drugs...</option>
     </select>
     <img id="combined-drug-plot" alt="Combined drug correlation heatmap">
+    <button class="download-plot" data-plot="combined-drug">Download Image (PNG)</button>
     <p id="combined-drug-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -107,6 +132,7 @@ nav: false
       <option>Loading genes...</option>
     </select>
     <img id="combined-gene-plot" alt="Combined gene correlation heatmap">
+    <button class="download-plot" data-plot="combined-gene">Download Image (PNG)</button>
     <p id="combined-gene-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -233,4 +259,50 @@ nav: false
   }
 
 })();
+  
+document.querySelectorAll(".regulatory-combined .download-plot").forEach(function(button) {
+  button.addEventListener("click", async function() {
+    const type = button.dataset.plot;
+    const select = document.getElementById(type + "-select");
+    const plot = document.getElementById(type + "-plot");
+
+    if (!plot.src || plot.hidden || !select) return;
+
+    const originalText = button.textContent;
+
+    try {
+      button.disabled = true;
+      button.textContent = "Downloading...";
+
+      const response = await fetch(plot.src);
+
+      if (!response.ok) {
+        throw new Error("Download failed");
+      }
+
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = type + "_" +
+        select.value.replace(/[^\w.-]+/g, "_") + ".png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(function() {
+        URL.revokeObjectURL(objectUrl);
+      }, 1000);
+
+    } catch (error) {
+      alert("Unable to download heatmap. Please try again.");
+      console.error(error);
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+});
 </script>
