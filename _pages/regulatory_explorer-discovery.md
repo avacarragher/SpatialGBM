@@ -90,7 +90,7 @@ nav: false
       <option>Loading transcription factors...</option>
     </select>
     <img id="tf-plot" alt="TF correlation heatmap">
-    <button class="download-plot" data-plot="tf">Download Heatmap</button>
+    <button class="download-plot" data-plot="tf">Download Image (PNG)</button>
     <p id="tf-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -104,7 +104,7 @@ nav: false
       <option>Loading pathways...</option>
     </select>
     <img id="pathway-plot" alt="Pathway correlation heatmap">
-    <button class="download-plot" data-plot="pathway">Download Heatmap</button>
+    <button class="download-plot" data-plot="pathway">Download Image (PNG)</button>
     <p id="pathway-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -118,7 +118,7 @@ nav: false
       <option>Loading drugs...</option>
     </select>
     <img id="drug-plot" alt="Drug correlation heatmap">
-    <button class="download-plot" data-plot="drug">Download Heatmap</button>
+    <button class="download-plot" data-plot="drug">Download Image (PNG)</button>
     <p id="drug-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -132,7 +132,7 @@ nav: false
       <option>Loading genes...</option>
     </select>
     <img id="gene-plot" alt="Gene correlation heatmap">
-    <button class="download-plot" data-plot="gene">Download Heatmap</button>
+    <button class="download-plot" data-plot="gene">Download Image (PNG)</button>
     <p id="gene-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
