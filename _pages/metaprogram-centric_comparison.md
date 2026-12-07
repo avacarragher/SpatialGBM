@@ -26,6 +26,24 @@ nav: false
     potential therapeutic vulnerabilities.</li>
   </ul>
 
+  ### Key
+
+<div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
+<ul style="margin:0;padding-left:1.1rem;">
+<li><strong>Metaprogram:</strong> a recurring pattern of gene expression that represents a particular cellular state or biological function.</li>
+<li><strong>TF (Transcription Factor):</strong> a protein that regulates which genes are turned on or off.</li>
+<li><strong>Pathway:</strong> a series of biological interactions that control specific cellular processes, such as growth, survival, and immune response.</li>
+<li><strong>Drug:</strong> a therapeutic compound with predicted activity against cells associated with a particular metaprogram.</li>
+<li><strong>Malignant:</strong> cancerous cells within the tumor.</li>
+<li><strong>Non-malignant:</strong> non-cancerous cells within the tumor microenvironment, such as immune cells.</li>
+<li><strong>Discovery Samples:</strong> tumor samples used to identify initial biological patterns and relationships.</li>
+<li><strong>Regulatory Activity:</strong> the estimated level of activity of a transcription factor or biological pathway.</li>
+<li><strong>Drug Sensitivity:</strong> the predicted responsiveness of cells to a particular drug, rather than a clinically confirmed treatment response.</li>
+</ul>
+</div>
+
+<div style="height: 20px;"></div>
+
   <p>
     Use the selector below to explore regulatory patterns and
     drug sensitivities associated with malignant and
