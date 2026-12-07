@@ -72,12 +72,27 @@ nav: false
     <option value="Prolif.Metab">Prolif Metab</option>
     <option value="Reactive.Ast">Reactive Ast</option>
   </select>
-
  <hr>
+<!-- Category Filters -->
+<div class="category-filter-container">
 
+  <strong>Filter by Category:</strong>
+
+  <div class="category-filters">
+    <button class="category-filter active" data-category="all">All</button>
+    <button class="category-filter" data-category="tf">TF</button>
+    <button class="category-filter" data-category="pathway">Pathway</button>
+    <button class="category-filter" data-category="drug">Drug</button>
+  </div>
+
+</div>
+
+<hr>
+<div class="plot-section" data-category="tf">
 <h3 style="text-align: center; font-weight: bold;">
   Top TFs Across Samples
 </h3>
+
 <img id="tf-plot" alt="Top transcription factors across samples"
      style="width:100%; height:auto;">
      <div style="text-align: center; margin: 12px 0 30px;">
@@ -85,10 +100,13 @@ nav: false
     Download Image (PNG)
   </button>
 </div>
+</div>
 
+<div class="plot-section" data-category="pathway">
 <h3 style="text-align: center; font-weight: bold;">
   Top Pathways Across Samples
 </h3>
+
 <img id="pathway-plot" alt="Top pathways across samples"
      style="width:100%; height:auto;">
      <div style="text-align: center; margin: 12px 0 30px;">
@@ -96,7 +114,9 @@ nav: false
     Download Image (PNG)
   </button>
 </div>
+</div>
 
+<div class="plot-section" data-category="drug">
 <h3 style="text-align: center; font-weight: bold;">
   Top Drugs Across Samples
 </h3>
@@ -107,7 +127,7 @@ nav: false
      Download Image (PNG)
   </button>
 </div>
-
+</div>
 </div>
 <style>
   .download-plot {
@@ -128,6 +148,36 @@ nav: false
     opacity: 0.6;
     cursor: wait;
   }
+
+  .category-filter-container {
+  margin: 20px 0;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.category-filter {
+  background: transparent;
+  color: #555;
+  border: 1px solid #C77DAB;
+  padding: 9px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.category-filter.active {
+  background: #C77DAB;
+  color: white;
+}
+
+.plot-section[hidden] {
+  display: none !important;
+}
+
 </style>
 
 <script>
@@ -216,5 +266,27 @@ document.querySelectorAll(".download-plot").forEach(function(button) {
   
   selector.addEventListener("change", updatePlots);
   updatePlots();
-})();
+// Category filters
+
+const categoryButtons = document.querySelectorAll(".category-filter");
+const plotSections = document.querySelectorAll(".plot-section");
+
+categoryButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+
+    const category = button.dataset.category;
+
+    plotSections.forEach(function(section) {
+      section.hidden =
+        category !== "all" &&
+        section.dataset.category !== category;
+    });
+
+    categoryButtons.forEach(function(btn) {
+      btn.classList.toggle("active", btn === button);
+    });
+
+  });
+});
+  })();
 </script>
