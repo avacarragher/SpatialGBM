@@ -19,7 +19,7 @@ nav: false
     regulatory interactions across tumors.
   </p>
 
-### Key
+<h3>Key</h3>
 
 <div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
 <ul style="margin:0;padding-left:1.1rem;">
