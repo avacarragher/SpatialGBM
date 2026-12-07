@@ -60,6 +60,53 @@ nav: false
       text-align: center;
       color: #a33;
     }
+  document.querySelectorAll(".download-plot").forEach(function(button) {
+    button.addEventListener("click", async function() {
+      const type = button.dataset.plot;
+      const select = document.getElementById(type + "-select");
+      const plot = document.getElementById(type + "-plot");
+
+      if (!plot.src || plot.hidden) return;
+
+      const originalText = button.textContent;
+
+      try {
+        button.disabled = true;
+        button.textContent = "Downloading...";
+
+        const response = await fetch(plot.src);
+
+        if (!response.ok) {
+          throw new Error("Download failed");
+        }
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = type + "_" +
+          select.value.replace(/[^\w.-]+/g, "_") + ".png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function() {
+          URL.revokeObjectURL(objectUrl);
+        }, 1000);
+
+      } catch (error) {
+        alert("Unable to download heatmap. Please try again.");
+        console.error(error);
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    });
+  });
+
+    
   </style>
 
   <div class="selector-section">
@@ -68,6 +115,7 @@ nav: false
       <option>Loading transcription factors...</option>
     </select>
     <img id="tf-plot" alt="TF correlation heatmap">
+    <button class="download-plot" data-plot="tf">Download Heatmap</button>
     <p id="tf-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -81,6 +129,7 @@ nav: false
       <option>Loading pathways...</option>
     </select>
     <img id="pathway-plot" alt="Pathway correlation heatmap">
+    <button class="download-plot" data-plot="pathway">Download Heatmap</button>
     <p id="pathway-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -94,6 +143,7 @@ nav: false
       <option>Loading drugs...</option>
     </select>
     <img id="drug-plot" alt="Drug correlation heatmap">
+    <button class="download-plot" data-plot="drug">Download Heatmap</button>
     <p id="drug-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -107,6 +157,7 @@ nav: false
       <option>Loading genes...</option>
     </select>
     <img id="gene-plot" alt="Gene correlation heatmap">
+    <button class="download-plot" data-plot="gene">Download Heatmap</button>
     <p id="gene-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
