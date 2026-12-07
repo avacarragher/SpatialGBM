@@ -43,7 +43,17 @@ nav: false
     Select a gene, transcription factor, pathway, or drug below
     to explore its spatial correlations.
   </p>
-
+<!-- Category Filters -->
+<div class="category-filter-container">
+  <strong>Filter by Category:</strong>
+  <div class="category-filters">
+    <button class="category-filter active" data-category="all">All</button>
+    <button class="category-filter" data-category="tf">TF</button>
+    <button class="category-filter" data-category="pathway">Pathway</button>
+    <button class="category-filter" data-category="drug">Drug</button>
+    <button class="category-filter" data-category="gene">Gene</button>
+  </div>
+</div>
   <hr>
 
   <style>
@@ -102,9 +112,37 @@ nav: false
   opacity: 0.6;
   cursor: wait;
 }
+     .regulatory-combined .category-filter-container {
+      margin: 20px 0;
+    }
+
+    .regulatory-combined .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .regulatory-combined .category-filter {
+      background: transparent;
+      color: #555;
+      border: 1px solid #C77DAB;
+      padding: 9px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .regulatory-combined .category-filter.active {
+      background: #C77DAB;
+      color: white;
+    }
+
+    .regulatory-combined .selector-section[hidden] {
+      display: none !important;
+    }
   </style>
 
-  <div class="selector-section">
+<div class="selector-section" data-category="tf">
     <h3>Transcription Factor (TF) Correlation</h3>
     <select id="combined-tf-select">
       <option>Loading transcription factors...</option>
@@ -118,7 +156,7 @@ nav: false
 
   <hr>
 
-  <div class="selector-section">
+<div class="selector-section" data-category="pathway">
     <h3>Pathway Correlation</h3>
     <select id="combined-pathway-select">
       <option>Loading pathways...</option>
@@ -132,7 +170,7 @@ nav: false
 
   <hr>
 
-  <div class="selector-section">
+ <div class="selector-section" data-category="drug">
     <h3>Drug Correlation</h3>
     <select id="combined-drug-select">
       <option>Loading drugs...</option>
@@ -146,7 +184,7 @@ nav: false
 
   <hr>
 
-  <div class="selector-section">
+  <div class="selector-section" data-category="gene">
     <h3>Gene Correlation</h3>
     <select id="combined-gene-select">
       <option>Loading genes...</option>
@@ -325,4 +363,35 @@ document.querySelectorAll(".regulatory-combined .download-plot").forEach(functio
     }
   });
 });
+    // Category Filters
+  const categoryButtons = document.querySelectorAll(
+    ".regulatory-combined .category-filter"
+  );
+
+  const plotSections = document.querySelectorAll(
+    ".regulatory-combined .selector-section"
+  );
+
+  categoryButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      const category = button.dataset.category;
+
+      plotSections.forEach(function(section) {
+        const shouldHide =
+          category !== "all" &&
+          section.dataset.category !== category;
+
+        section.hidden = shouldHide;
+
+        const separator = section.nextElementSibling;
+        if (separator && separator.tagName === "HR") {
+          separator.hidden = shouldHide;
+        }
+      });
+
+      categoryButtons.forEach(function(btn) {
+        btn.classList.toggle("active", btn === button);
+      });
+    });
+  });
 </script>
