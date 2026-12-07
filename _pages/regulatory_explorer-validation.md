@@ -41,7 +41,17 @@ nav: false
     Select a gene, transcription factor, pathway, or drug below
     to explore its spatial correlations.
   </p>
-
+<!-- Category Filters -->
+<div class="category-filter-container">
+  <strong>Filter by Category:</strong>
+  <div class="category-filters">
+    <button class="category-filter active" data-category="all">All</button>
+    <button class="category-filter" data-category="tf">TF</button>
+    <button class="category-filter" data-category="pathway">Pathway</button>
+    <button class="category-filter" data-category="drug">Drug</button>
+    <button class="category-filter" data-category="gene">Gene</button>
+  </div>
+</div>
   <hr>
 
   <style>
@@ -78,31 +88,61 @@ nav: false
       text-align: center;
       color: #a33;
     }
-    .regulatory-validation .download-plot {
-  background-color: #C77DAB;
-  color: white;
-  border: none;
-  padding: 10px 20px;
+     .regulatory-validation .download-plot {
+      background-color: #C77DAB;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+      display: block;
+      margin: 12px auto 20px;
+    }
+
+    .regulatory-validation .download-plot:hover {
+      background-color: #A9578A;
+    }
+
+    .regulatory-validation .download-plot:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+  .regulatory-validation .category-filter-container {
+  margin: 20px 0;
+}
+
+.regulatory-validation .category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.regulatory-validation .category-filter {
+  background: transparent;
+  color: #555;
+  border: 1px solid #C77DAB;
+  padding: 9px 22px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
-  display: block;
-  margin: 12px auto 20px;
 }
 
-.regulatory-validation .download-plot:hover {
-  background-color: #A9578A;
+.regulatory-validation .category-filter.active {
+  background: #C77DAB;
+  color: white;
 }
 
-.regulatory-validation .download-plot:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.regulatory-validation .selector-section[hidden] {
+  display: none !important;
 }
+    
   </style>
 
-  <div class="selector-section">
+  <div class="selector-section" data-category="tf">
     <h3>Transcription Factor (TF) Correlation</h3>
     <select id="validation-tf-select">
       <option>Loading transcription factors...</option>
@@ -116,7 +156,7 @@ nav: false
 
   <hr>
 
-  <div class="selector-section">
+ <div class="selector-section" data-category="pathway">
     <h3>Pathway Correlation</h3>
     <select id="validation-pathway-select">
       <option>Loading pathways...</option>
@@ -130,7 +170,7 @@ nav: false
 
   <hr>
 
-  <div class="selector-section">
+ <div class="selector-section" data-category="drug">
     <h3>Drug Correlation</h3>
     <select id="validation-drug-select">
       <option>Loading drugs...</option>
@@ -144,7 +184,7 @@ nav: false
 
   <hr>
 
-  <div class="selector-section">
+  <div class="selector-section" data-category="gene">
     <h3>Gene Correlation</h3>
     <select id="validation-gene-select">
       <option>Loading genes...</option>
@@ -320,6 +360,30 @@ nav: false
         button.disabled = false;
         button.textContent = originalText;
       }
+    });
+  });
+    // Category Filters
+  const categoryButtons = document.querySelectorAll(
+    ".regulatory-validation .category-filter"
+  );
+
+  const plotSections = document.querySelectorAll(
+    ".regulatory-validation .selector-section"
+  );
+
+  categoryButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      const category = button.dataset.category;
+
+      plotSections.forEach(function(section) {
+        section.hidden =
+          category !== "all" &&
+          section.dataset.category !== category;
+      });
+
+      categoryButtons.forEach(function(btn) {
+        btn.classList.toggle("active", btn === button);
+      });
     });
   });
 </script>
