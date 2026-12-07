@@ -104,7 +104,7 @@ nav: false
       <option>Loading pathways...</option>
     </select>
     <img id="validation-pathway-plot" alt="Validation pathway correlation heatmap">
-    <button class="download-plot" data-plot="validation-pathway">Download Heatmap</button>
+    <button class="download-plot" data-plot="validation-pathway">Download TF Correlation</button>
     <p id="validation-pathway-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -118,7 +118,7 @@ nav: false
       <option>Loading drugs...</option>
     </select>
     <img id="validation-drug-plot" alt="Validation drug correlation heatmap">
-    <button class="download-plot" data-plot="validation-drug">Download Heatmap</button>
+    <button class="download-plot" data-plot="validation-drug">Download Drug Correlation</button>
     <p id="validation-drug-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -132,7 +132,7 @@ nav: false
       <option>Loading genes...</option>
     </select>
     <img id="validation-gene-plot" alt="Validation gene correlation heatmap">
-    <button class="download-plot" data-plot="validation-gene">Download Heatmap</button>
+    <button class="download-plot" data-plot="validation-gene">Download Gene Correlation</button>
     <p id="validation-gene-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
