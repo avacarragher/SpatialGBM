@@ -19,6 +19,26 @@ nav: false
     regulatory interactions across tumors.
   </p>
 
+<h3 style="text-align: left; font-weight: 400; font-size: 1.5rem;">Key</h3>
+
+<div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
+<ul style="margin:0;padding-left:1.1rem;">
+<li><strong>Combined Cohort:</strong> the group of glioblastoma samples from both the discovery and validation cohorts, analyzed together to explore shared regulatory patterns.</li>
+<li><strong>Discovery Cohort:</strong> samples used to identify initial biological patterns and relationships.</li>
+<li><strong>Validation Cohort:</strong> additional samples used to evaluate whether patterns identified in the discovery cohort are consistent across other tumors.</li>
+<li><strong>Ligand (L):</strong> a molecule that binds to a receptor to initiate or influence cellular signaling.</li>
+<li><strong>Receptor (R):</strong> a protein that receives signals from ligands and influences cellular responses.</li>
+<li><strong>TF (Transcription Factor):</strong> a protein that regulates gene expression.</li>
+<li><strong>Pathway:</strong> a series of biological interactions that control specific cellular processes.</li>
+<li><strong>Target Gene:</strong> a gene regulated by a biological factor or associated with the action of a drug.</li>
+<li><strong>Drug:</strong> a therapeutic compound evaluated for its predicted activity within tumor tissue.</li>
+<li><strong>Gene Expression:</strong> the level at which a particular gene is expressed.</li>
+<li><strong>Spatial Correlation:</strong> how closely two biological features vary together across locations within tumor tissue.</li>
+</ul>
+</div>
+
+<div style="height: 20px;"></div>
+
   <p>
     Select a gene, transcription factor, pathway, or drug below
     to explore its spatial correlations.
