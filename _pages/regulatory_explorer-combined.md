@@ -60,26 +60,27 @@ nav: false
       text-align: center;
       color: #a33;
     }
-    .regulatory-combined .download-plot {
-  background-color: #C77DAB;
-  color: white;
-  border: none;
-  padding: 10px 20px;
+ .regulatory-combined button.download-plot {
+  background-color: #C77DAB !important;
+  color: white !important;
+  border: none !important;
+  padding: 10px 20px !important;
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 0.2s ease;
-  display: block;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   margin: 12px auto 20px;
 }
 
-.regulatory-combined .download-plot:hover {
-  background-color: #A9578A;
+.regulatory-combined button.download-plot:hover {
+  background-color: #A9578A !important;
 }
 
-.regulatory-combined .download-plot:disabled {
-  opacity: 0.6;
+.regulatory-combined button.download-plot:disabled {
+  opacity: 0.6 !important;
   cursor: wait;
 }
   </style>
