@@ -163,3 +163,26 @@
   }
 
 </style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const homeLink = document.querySelector(".home-link");
+
+  if (homeLink) {
+    const currentPath = window.location.pathname
+      .replace(/index\.html$/, "")
+      .replace(/\/$/, "");
+
+    const homePath = new URL(homeLink.href).pathname
+      .replace(/index\.html$/, "")
+      .replace(/\/$/, "");
+
+    if (currentPath === homePath) {
+      homeLink.style.setProperty(
+        "color", "var(--global-theme-color)", "important"
+      );
+      homeLink.style.fontWeight = "500";
+    }
+  }
+});
+</script>
