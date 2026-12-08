@@ -97,6 +97,12 @@
       const saved = localStorage.getItem('sgbm_sample');
       if (saved && samples.some(function (s) { return s['Sample-ID'] === saved; })) sel.value = saved;
     } catch (e) {}
+    const wanted = new URLSearchParams(location.search).get('sample');
+    const hit = wanted && samples.find(function (s) {
+      return s['Sample-ID'].toLowerCase() === wanted.toLowerCase();
+    });
+    if (hit) sel.value = hit['Sample-ID'];
+  
     sel.addEventListener('change', function () {
       try { localStorage.setItem('sgbm_sample', sel.value); } catch (e) {}
       onChange();
