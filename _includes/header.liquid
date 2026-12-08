@@ -41,17 +41,21 @@
 
       <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
+          {% for p in site.pages %}
+            {% if p.permalink == '/' %}
+              {% assign about_title = p.title %}
+            {% endif %}
           {% endfor %}
 
           <!-- About -->
-          <li class="nav-item {% if page.url == '/' or page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link home-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
-              {% if page.permalink == '/' %}
-                <span class="sr-only">(current)</span>
-              {% endif %}
+          <li class="nav-item {% if page.url == '/' or page.permalink == '/' or page.url == '/index.html' %}active{% endif %}">
+            <a class="nav-link home-link"
+              href="{{ '/' | relative_url }}"
+              {% if page.url == '/' or page.permalink == '/' or page.url == '/index.html' %}
+                style="color: var(--global-theme-color) !important; font-weight: 500;"
+                aria-current="page"
+              {% endif %}>
+            {{- about_title }}
             </a>
           </li>
 
@@ -158,10 +162,4 @@
     font-size: 18px !important;
   }
 
-  {% if page.url == '/' or page.permalink == '/' or page.url == '/index.html' %}
-  .home-link {
-    color: var(--global-theme-color) !important;
-    font-weight: 500 !important;
-  }
-  {% endif %}
 </style>
