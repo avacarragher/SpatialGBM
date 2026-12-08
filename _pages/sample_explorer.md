@@ -20,9 +20,6 @@ Visualize sample H&E stain images and examine their associated metadata.
 <li><strong>MGMT status:</strong> whether the gene MGMT (O6-methylguanine-DNA methyltransferase) is switched off. It affects how well some treatments work.</li>
 <li><strong>Location:</strong> the brain lobe where the tumor was found.</li>
 <li><strong>Category:</strong> the study group the sample belongs to (Discovery or Validation).</li>
-<li><strong>H&amp;E image:</strong> a microscope picture of the tissue stained with hematoxylin (purple, highlights cell nuclei) and eosin (pink, highlights the surrounding material).</li>
-<li><strong>Metaprogram:</strong> a set of genes that switch on together to carry out a particular job in the cell. The map colors each area of the tissue by the job it is mainly doing.</li>
-<li><strong>Spot:</strong> one small dot on the map, covering a few cells. Each spot is colored by its dominant metaprogram.</li>
 <li><strong>—</strong> (dash): the information was not recorded.</li>
 </ul>
 </div>
