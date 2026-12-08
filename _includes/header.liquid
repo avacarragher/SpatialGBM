@@ -47,7 +47,7 @@
 
           <!-- About -->
           <li class="nav-item {% if page.url == '/' or page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
+            <a class="nav-link home-link" href="{{ '/' | relative_url }}">
               {{- about_title }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">(current)</span>
@@ -157,11 +157,11 @@
   #search-toggle svg {
     font-size: 18px !important;
   }
-</style>
-{% if page.url == '/' or page.permalink == '/' %}
-<style>
-  #navbar a[href="{{ '/' | relative_url }}"].nav-link {
+
+  {% if page.url == '/' or page.permalink == '/' or page.url == '/index.html' %}
+  .home-link {
     color: var(--global-theme-color) !important;
+    font-weight: 500 !important;
   }
+  {% endif %}
 </style>
-{% endif %}
