@@ -86,6 +86,7 @@ Explore samples by searching for specific entries. For individual samples, you w
   var tbody = document.querySelector('#samples tbody');
   var dir = 1;
   var base = "{{ '/sample_explorer/' | relative_url }}";
+  /*
   Array.from(tbody.rows).forEach(function (r) {
     var strong = r.cells[0].querySelector('strong');
     var name = strong.textContent.trim();
@@ -95,6 +96,7 @@ Explore samples by searching for specific entries. For individual samples, you w
     strong.textContent = '';
     strong.appendChild(a);
   });
+  */
   document.getElementById('q').addEventListener('input', function (e) {
     var q = e.target.value.trim().toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     var re = new RegExp('(^|[^a-z0-9])' + q);
