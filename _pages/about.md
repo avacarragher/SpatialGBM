@@ -20,18 +20,11 @@ nav_order: 1
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
 
 
-  html[data-theme="light"], html[data-theme="dark"] {
-    --global-bg-color: #ffffff;
-    --global-text-color: #000000;
-    --global-theme-color: #000000;
-    --global-hover-color: #1a5fb4;
-    --global-divider-color: #cfcfcf;
-  }
   body, .navbar, .nav-link, h1, p {
     font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif !important;
   }
   .navbar { box-shadow: none; border-bottom: 1px solid #cfcfcf; }
-  .navbar .nav-link { color: #000 !important; font-size: 0.95rem; }
+  .navbar .nav-link { font-size: 0.95rem; }
   .navbar .nav-item.active .nav-link { font-weight: 600; }
 
   .gbm-title {
