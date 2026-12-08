@@ -158,3 +158,10 @@
     font-size: 18px !important;
   }
 </style>
+{% if page.url == '/' or page.permalink == '/' %}
+<style>
+  #navbar a[href="{{ '/' | relative_url }}"].nav-link {
+    color: var(--global-theme-color) !important;
+  }
+</style>
+{% endif %}
