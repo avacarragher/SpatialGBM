@@ -46,7 +46,7 @@ nav: false
   </p>
 <!-- Category Filters -->
 <div class="category-filter-container">
-  <strong>Filter by Category:</strong>
+<strong style="color: var(--global-text-color); font-weight: bold;">Filter by Category:</strong>
   <div class="category-filters">
     <button class="category-filter active" data-category="all">All</button>
     <button class="category-filter" data-category="tf">TF</button>
@@ -62,7 +62,7 @@ nav: false
     }
     .regulatory-validation .selector-section label,
 .regulatory-validation .selector-section label strong {
-  color: #C77DAB !important;
+ color: var(--global-text-color) !important;
   font-weight: bold !important;
 }
 
