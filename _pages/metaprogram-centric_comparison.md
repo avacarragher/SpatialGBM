@@ -26,7 +26,7 @@ nav: false
     potential therapeutic vulnerabilities.</li>
   </ul>
 
-**What is this page?** A comparison of biological patterns across multiple brain tumor samples. Select a metaprogram to explore which transcription factors, biological pathways, and predicted drug sensitivities are associated with different cellular states. This helps identify similarities and differences in how cells behave across tumors. No science background is needed.
+<strong>What is this page?</strong> A comparison of biological patterns across multiple brain tumor samples. Select a metaprogram to explore which transcription factors, biological pathways, and predicted drug sensitivities are associated with different cellular states. This helps identify similarities and differences in how cells behave across tumors. No science background is needed.
 
 <h3>Key</h3>
 
