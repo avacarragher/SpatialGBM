@@ -146,7 +146,7 @@ nav: false
 
 <div class="selector-section" data-category="tf">
     <h3>Transcription Factor (TF) Correlation</h3>
-   <label for="combined-tf-select" style="color: #C77DAB;"><strong>Select a TF:</strong></label>
+  <label for="combined-tf-select" style="color: #C77DAB;"><strong>Select a TF:</strong></label>
     <select id="combined-tf-select">
       <option>Loading transcription factors...</option>
     </select>
@@ -160,7 +160,7 @@ nav: false
 
 <div class="selector-section" data-category="pathway">
     <h3>Pathway Correlation</h3>
-  <label for="combined-pathway-select" style="color: #C77DAB;"><strong>Select a Pathway:</strong></label>
+<label for="combined-pathway-select" style="color: #C77DAB;"><strong>Select a Pathway:</strong></label>
     <select id="combined-pathway-select">
       <option>Loading pathways...</option>
     </select>
@@ -174,7 +174,7 @@ nav: false
 
  <div class="selector-section" data-category="drug">
     <h3>Drug Correlation</h3>
-   <label for="combined-drug-select"style="color: #C77DAB;"><strong>Select a Drug:</strong></label>
+   <label for="combined-drug-select" style="color: #C77DAB;"><strong>Select a Drug:</strong></label>
     <select id="combined-drug-select">
       <option>Loading drugs...</option>
     </select>
@@ -188,7 +188,7 @@ nav: false
 
   <div class="selector-section" data-category="gene">
     <h3>Gene Correlation</h3>
-    <label for="combined-gene-select"style="color: #C77DAB;"><strong>Select a Gene:</strong></label>
+   <label for="combined-gene-select" style="color: #C77DAB;"><strong>Select a Gene:</strong></label>
     <select id="combined-gene-select">
       <option>Loading genes...</option>
     </select>
