@@ -52,7 +52,6 @@ nav: false
     non-malignant programs.
   </p>
 
-  <hr>
 
   <label for="metaprogram-select">
     <strong>Select a Metaprogram:</strong>
@@ -74,7 +73,7 @@ nav: false
     <option value="Prolif.Metab">Prolif Metab</option>
     <option value="Reactive.Ast">Reactive Ast</option>
   </select>
- <hr>
+  
 <!-- Category Filters -->
 <div class="category-filter-container">
 
@@ -89,7 +88,6 @@ nav: false
 
 </div>
 
-<hr>
 <div class="plot-section" data-category="tf">
 <h3 style="text-align: center; font-weight: bold;">
   Top TFs Across Samples
