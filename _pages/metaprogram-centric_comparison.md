@@ -52,9 +52,9 @@ nav: false
   </p>
 
 
-  <label for="metaprogram-select">
-    <strong>Select a Metaprogram:</strong>
-  </label>
+<label for="metaprogram-select" style="color: #C77DAB; font-weight: bold;">
+  <strong>Select a Metaprogram:</strong>
+</label>
 
   <select id="metaprogram-select">
     <option value="AC">AC</option>
@@ -76,7 +76,7 @@ nav: false
 <!-- Category Filters -->
 <div class="category-filter-container">
 
-  <strong>Filter by Category:</strong>
+ <strong style="color: #C77DAB; font-weight: bold;">Filter by Category:</strong>
 
   <div class="category-filters">
     <button class="category-filter active" data-category="all">All</button>
