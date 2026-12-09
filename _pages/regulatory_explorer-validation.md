@@ -54,7 +54,6 @@ nav: false
     <button class="category-filter" data-category="gene">Gene</button>
   </div>
 </div>
-  <hr>
 
   <style>
     .regulatory-validation .selector-section {
@@ -156,7 +155,6 @@ nav: false
     </p>
   </div>
 
-  <hr>
 
  <div class="selector-section" data-category="pathway">
     <h3>Pathway Correlation</h3>
@@ -170,7 +168,6 @@ nav: false
     </p>
   </div>
 
-  <hr>
 
  <div class="selector-section" data-category="drug">
     <h3>Drug Correlation</h3>
@@ -184,7 +181,6 @@ nav: false
     </p>
   </div>
 
-  <hr>
 
   <div class="selector-section" data-category="gene">
     <h3>Gene Correlation</h3>
