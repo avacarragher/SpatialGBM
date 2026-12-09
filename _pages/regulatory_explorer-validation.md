@@ -4,6 +4,7 @@ title: Regulatory Explorer - Validation
 permalink: /regulatory_explorer-validation/
 nav: false
 ---
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
 <h2 style="text-align: left; color: var(--global-text-color); font-weight: 600; font-size: 20px;">
   L-R-Pathway-TF-Drug Correlation Heatmap for Validation Cohort
 </h2>
@@ -195,7 +196,7 @@ nav: false
   </div>
 
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 <script>
 (async function () {
 
@@ -235,6 +236,14 @@ nav: false
         : item;
       selector.appendChild(option);
     });
+    const searchableSelector = new TomSelect(selector, {
+  create: false,
+  maxOptions: null,
+  searchField: ["text"],
+  placeholder: "Type to search...",
+  closeAfterSelect: true,
+  highlight: true
+});
 
     function updatePlot() {
       const selected = selector.value;
