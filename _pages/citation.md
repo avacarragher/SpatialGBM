@@ -5,7 +5,6 @@ permalink: /citation/
 nav: false
 ---
 
---- 
 ## Citation Guidelines
 
 While we encourage you to use these resources for your research and commercial purposes, we want to ensure that our content is given proper citation in all cases where it is used.
