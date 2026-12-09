@@ -4,7 +4,7 @@ title: Regulatory Explorer - Combined
 permalink: /regulatory_explorer-combined/
 nav: false
 ---
-<h2 style="text-align: left; color: black; font-weight: 600; font-size: 20px;">
+<h2 style="text-align: left; color: var(--global-text-color); font-weight: 600; font-size: 20px;">
   L-R-Pathway-TF-Drug Correlation Heatmap for Combined Cohort
 </h2>
 
