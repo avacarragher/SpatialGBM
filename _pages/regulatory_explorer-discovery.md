@@ -21,7 +21,7 @@ nav: false
 
 <strong>What is this page?</strong> An interactive tool for exploring how different biological features are related across brain tumor samples. Select a gene, transcription factor, pathway, or drug to discover potential relationships between cellular signaling, gene regulation, and predicted drug responses. This helps identify patterns that may contribute to tumor behavior. No science background is needed.
 
-<h3 style="text-align: left; font-weight: 400;">Key</h3>
+<h3Key</h3>
 
 <div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
 <ul style="margin:0;padding-left:1.1rem;">
