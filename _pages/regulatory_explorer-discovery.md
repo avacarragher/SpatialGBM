@@ -4,6 +4,7 @@ title: Regulatory Explorer - Discovery
 permalink: /regulatory_explorer-discovery/
 nav: false
 ---
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
 <h2 style="text-align: left; color: var(--global-text-color); font-weight: 600; font-size: 20px;">
   L-R-Pathway-TF-Drug Correlation Heatmap for Discovery Cohort
 </h2>
@@ -196,7 +197,7 @@ nav: false
   </div>
 
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 <script>
 (async function () {
 
@@ -253,9 +254,18 @@ nav: false
       error.hidden = false;
     };
 
-    selector.addEventListener("change", updatePlot);
+    const searchableSelector = new TomSelect(selector, {
+  create: false,
+  maxOptions: null,
+  searchField: ["text"],
+  placeholder: "Type to search...",
+  closeAfterSelect: true,
+  highlight: true
+});
 
-    updatePlot();
+selector.addEventListener("change", updatePlot);
+
+updatePlot();
   }
 
   try {
