@@ -76,7 +76,7 @@ nav: false
 <!-- Category Filters -->
 <div class="category-filter-container">
 
- <strong style="color: #C77DAB; font-weight: bold;">Filter by Category:</strong>
+<strong style="color: var(--global-text-color); font-weight: bold;">Filter by Category:</strong>
 
   <div class="category-filters">
     <button class="category-filter active" data-category="all">All</button>
