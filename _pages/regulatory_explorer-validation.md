@@ -19,7 +19,9 @@ nav: false
     regulatory interactions across tumors.
   </p>
 
-<h3 style="text-align: left; font-weight: 400;">Key</h3>
+<strong>What is this page?</strong> An interactive tool for exploring whether biological patterns identified in the discovery samples are also observed in a separate group of brain tumor samples. Select a gene, transcription factor, pathway, or drug to examine these relationships and determine how consistent they are across additional tumors. No science background is needed.
+
+<h3 style="text-align: left !important; font-weight: 300 !important; font-size: 1.75rem !important; color: var(--global-text-color);">Key</h3>
 
 <div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
 <ul style="margin:0;padding-left:1.1rem;">
