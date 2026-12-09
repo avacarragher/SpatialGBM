@@ -4,9 +4,8 @@ title: Metaprogram-Centric Comparison
 permalink: /metaprogram-centric_comparison/
 nav: false
 ---
-
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
 <div class="mp-comparison">
-
   <p>
     Compare how regulatory features linked to transcriptional
     metaprograms vary across multiple discovery glioblastoma samples.
@@ -179,13 +178,21 @@ nav: false
 }
 
 </style>
-
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 <script>
 (function () {
   const base =
     "https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main/";
 
   const selector = document.getElementById("metaprogram-select");
+  const searchableSelector = new TomSelect(selector, {
+  create: false,
+  maxOptions: null,
+  searchField: ["text"],
+  placeholder: "Type to search metaprograms...",
+  closeAfterSelect: true,
+  highlight: true
+});
 
   function updatePlots() {
     const mp = encodeURIComponent(selector.value);
