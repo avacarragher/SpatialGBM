@@ -60,6 +60,11 @@ nav: false
     .regulatory-validation .selector-section {
       margin: 30px 0;
     }
+    .regulatory-combined .selector-section label,
+.regulatory-combined .selector-section label strong {
+  color: #C77DAB !important;
+  font-weight: bold !important;
+}
 
     .regulatory-validation h3 {
       text-align: center;
