@@ -62,8 +62,8 @@ nav: false
     .regulatory-discovery .selector-section {
       margin: 30px 0;
     }
-    .regulatory-combined .selector-section label,
-.regulatory-combined .selector-section label strong {
+    .regulatory-discovery .selector-section label,
+.regulatory-discovery .selector-section label strong {
   color: #C77DAB !important;
   font-weight: bold !important;
 }
