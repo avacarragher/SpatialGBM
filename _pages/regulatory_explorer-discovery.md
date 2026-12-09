@@ -147,6 +147,7 @@ nav: false
 
   <div class="selector-section" data-category="tf">
     <h3>Transcription Factor (TF) Correlation</h3>
+      <label for="tf-select"><strong>Select a TF:</strong></label>
     <select id="tf-select">
       <option>Loading transcription factors...</option>
     </select>
@@ -160,6 +161,7 @@ nav: false
 
  <div class="selector-section" data-category="pathway">
     <h3>Pathway Correlation</h3>
+   <label for="pathway-select"><strong>Select a Pathway:</strong></label>
     <select id="pathway-select">
       <option>Loading pathways...</option>
     </select>
@@ -173,6 +175,7 @@ nav: false
 
 <div class="selector-section" data-category="drug">
     <h3>Drug Correlation</h3>
+  <label for="drug-select"><strong>Select a Drug:</strong></label>
     <select id="drug-select">
       <option>Loading drugs...</option>
     </select>
@@ -186,6 +189,7 @@ nav: false
 
   <div class="selector-section" data-category="gene">
     <h3>Gene Correlation</h3>
+    <label for="gene-select"><strong>Select a Gene:</strong></label>
     <select id="gene-select">
       <option>Loading genes...</option>
     </select>
