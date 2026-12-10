@@ -96,7 +96,7 @@ nav: false
      style="width:100%; height:auto;">
      <div style="text-align: center; margin: 12px 0 30px;">
   <button class="download-plot" data-plot="tf">
-    Download Image (PNG)
+    Download Image
   </button>
 </div>
 </div>
@@ -110,7 +110,7 @@ nav: false
      style="width:100%; height:auto;">
      <div style="text-align: center; margin: 12px 0 30px;">
   <button class="download-plot" data-plot="pathway">
-    Download Image (PNG)
+    Download Image 
   </button>
 </div>
 </div>
@@ -123,7 +123,7 @@ nav: false
      style="width:100%; height:auto;">
      <div style="text-align: center; margin: 12px 0 30px;">
   <button class="download-plot" data-plot="drug">
-     Download Image (PNG)
+     Download Image 
   </button>
 </div>
 </div>
