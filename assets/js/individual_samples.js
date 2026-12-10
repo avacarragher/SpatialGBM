@@ -76,56 +76,59 @@
   function fill(t, v) {
     return t.replace(/\{(\w+)\}/g, function (_, k) { return encodeURIComponent(v[k]); });
   }
+  function fileName(url, cap) {
+    const parts = decodeURIComponent(url.split('?')[0]).split('/').slice(-2);
+    const base = parts.join('_').replace(/\.png$/i, '').replace(/[^\w.-]+/g, '_');
+    const tag = cap ? '_' + cap.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '') : '';
+    return base + tag + '.png';
+  }
+  function download(url, name) {
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    }).then(function (b) {
+      const objUrl = URL.createObjectURL(b);
+      const a = el('a', { href: objUrl, download: name });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(objUrl); }, 1000);
+    }).catch(function () { window.open(url, '_blank'); });
+  }
   function figure(url, cap) {
     const f = el('figure', { class: 'sgbm-fig' });
     const img = el('img', { src: url, alt: cap || '', loading: 'lazy' });
+    const btn = el('button', { type: 'button', class: 'sgbm-dl', text: 'Download image' });
+    btn.addEventListener('click', function () { download(url, fileName(url, cap)); });
     img.onerror = function () {
       img.replaceWith(el('div', { class: 'sgbm-na', text: 'Image not available for this selection.' }));
+      btn.remove();
     };
     f.append(img);
     if (cap) f.append(el('figcaption', { text: cap }));
+    f.append(btn);
     return f;
   }
   function heading(t) { return el('h3', { class: 'sgbm-h', text: t }); }
   function field(label, ...kids) { return el('div', { class: 'sgbm-field' }, el('label', { text: label }), ...kids); }
   function sampleLabel(s) { return s['Sample-ID'] + (s.Cohort === 'discovery' ? ' - discovery' : ' - validation'); }
 
-  function sampleSelect(samples, onChange) {
-    const sel = el('select');
-    samples.forEach(function (s) { sel.append(new Option(sampleLabel(s), s['Sample-ID'])); });
-    try {
-      const saved = localStorage.getItem('sgbm_sample');
-      if (saved && samples.some(function (s) { return s['Sample-ID'] === saved; })) sel.value = saved;
-    } catch (e) {}
-    const wanted = new URLSearchParams(location.search).get('sample');
-    const hit = wanted && samples.find(function (s) {
-      return s['Sample-ID'].toLowerCase() === wanted.toLowerCase();
-    });
-    if (hit) sel.value = hit['Sample-ID'];
-  
-    sel.addEventListener('change', function () {
-      try { localStorage.setItem('sgbm_sample', sel.value); } catch (e) {}
-      onChange();
-    });
-    return {
-      field: field('Sample', sel),
-      current: function () { return samples.find(function (s) { return s['Sample-ID'] === sel.value; }); }
-    };
-  }
-
-  function searchSelect(label, onChange) {
-    const input = el('input', { type: 'text', placeholder: 'Type to search...', autocomplete: 'off', role: 'combobox' });
+  // ---- searchable dropdown (combobox) used for every selector ----
+  function combo(label, onChange, opts) {
+    opts = opts || {};
+    const labelOf = opts.labelOf || function (x) { return x; };
+    const input = el('input', { type: 'text', placeholder: opts.placeholder || 'Type to search...', autocomplete: 'off', role: 'combobox' });
     const list = el('ul', { class: 'sgbm-cb-list', role: 'listbox' });
     const note = el('div', { class: 'sgbm-note' });
     let items = [], shown = [], current = '', active = -1, filtering = false;
 
     function render() {
       const q = filtering ? input.value.trim().toLowerCase() : '';
-      const m = items.filter(function (x) { return x.toLowerCase().includes(q); });
+      const m = items.filter(function (x) { return labelOf(x).toLowerCase().includes(q); });
       shown = m.slice(0, 500);
       list.innerHTML = '';
       shown.forEach(function (x) {
-        const li = el('li', { role: 'option', text: x });
+        const li = el('li', { role: 'option', text: labelOf(x) });
         if (x === current) li.classList.add('sel');
         li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(x); });
         list.append(li);
@@ -147,7 +150,7 @@
         list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
     }
     function open() { filtering = false; render(); list.classList.add('open'); setActive(active); }
-    function close() { list.classList.remove('open'); input.value = current; filtering = false; }
+    function close() { list.classList.remove('open'); input.value = current ? labelOf(current) : ''; filtering = false; }
     function choose(x) {
       const changed = x !== current;
       current = x;
@@ -166,16 +169,48 @@
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (!list.classList.contains('open')) open(); else setActive(Math.min(shown.length - 1, active + 1)); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(0, active - 1)); }
-      else if (e.key === 'Enter') { e.preventDefault(); if (shown[active]) choose(shown[active]); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (shown[active] !== undefined) choose(shown[active]); }
       else if (e.key === 'Escape') { input.blur(); }
     });
+    // keep the list open when its scrollbar is dragged
+    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
 
+    const kids = [el('div', { class: 'sgbm-cb' }, input, list)];
+    if (opts.note !== false) kids.push(note);
     return {
-      field: field(label, el('div', { class: 'sgbm-cb' }, input, list), note),
-      setItems: function (arr) {
-        items = arr; current = items[0] || ''; input.value = current; filtering = false; render();
+      field: field(label, ...kids),
+      setItems: function (arr, preferred) {
+        items = arr;
+        current = (preferred && arr.indexOf(preferred) !== -1) ? preferred : (arr[0] || '');
+        input.value = current ? labelOf(current) : '';
+        filtering = false;
+        render();
       },
       value: function () { return current; }
+    };
+  }
+
+  function sampleSelect(samples, onChange) {
+    const ids = samples.map(function (s) { return s['Sample-ID']; });
+    const labels = {};
+    samples.forEach(function (s) { labels[s['Sample-ID']] = sampleLabel(s); });
+    let start = ids[0];
+    try {
+      const saved = localStorage.getItem('sgbm_sample');
+      if (saved && ids.indexOf(saved) !== -1) start = saved;
+    } catch (e) {}
+    const wanted = new URLSearchParams(location.search).get('sample');
+    const hit = wanted && ids.find(function (id) { return id.toLowerCase() === wanted.toLowerCase(); });
+    if (hit) start = hit;
+
+    const cb = combo('Sample', function () {
+      try { localStorage.setItem('sgbm_sample', cb.value()); } catch (e) {}
+      onChange();
+    }, { labelOf: function (id) { return labels[id] || id; }, placeholder: 'Type to search samples...', note: false });
+    cb.setItems(ids, start);
+    return {
+      field: cb.field,
+      current: function () { return samples.find(function (s) { return s['Sample-ID'] === cb.value(); }); }
     };
   }
 
@@ -185,7 +220,7 @@
     const samples = data[0], lists = data[1];
     const out = el('div');
     const sm = sampleSelect(samples, onSample);
-    const item = searchSelect(cfg.label, draw);
+    const item = combo(cfg.label, draw);
 
     function itemsFor(s) {
       const v = lists[s.Cohort] || [];
@@ -254,18 +289,18 @@
         figure(SMALL + '/metaprogram_tab/pie_metaprogram/' + id + '.png', 'Metaprogram Proportion'),
         figure(SMALL + '/metaprogram_tab/metaprogram/' + id + '.png', 'Metaprogram')));
 
-      const mpSel = el('select');
-      (mps[id] || []).forEach(function (m) { mpSel.append(new Option(m, m)); });
       const mpOut = el('div', { class: 'sgbm-narrow' });
+      const mp = combo('Metaprogram', show, { placeholder: 'Type to search metaprograms...', note: false });
       function show() {
         mpOut.innerHTML = '';
-        if (mpSel.value) mpOut.append(figure(
-          SMALL + '/metaprogram_tab/metaprogram_' + encodeURIComponent(mpSel.value) + '/' + id + '.png',
-          'Metaprogram: ' + mpSel.value));
+        const v = mp.value();
+        if (v) mpOut.append(figure(
+          SMALL + '/metaprogram_tab/metaprogram_' + encodeURIComponent(v) + '/' + id + '.png',
+          'Metaprogram: ' + v));
       }
-      mpSel.addEventListener('change', show);
+      mp.setItems(mps[id] || []);
       show();
-      out.append(el('div', { class: 'sgbm-controls one' }, field('Metaprogram', mpSel)), mpOut);
+      out.append(el('div', { class: 'sgbm-controls one' }, mp.field), mpOut);
     }
   }
 
@@ -311,10 +346,12 @@
     '.sgbm-fig{margin:0;text-align:center}',
     '.sgbm-fig img{max-width:100%;height:auto}',
     '.sgbm-fig figcaption{font-size:.9rem;opacity:.75;margin-top:.25rem}',
+    '.sgbm-dl{display:inline-block;margin-top:.4rem;padding:.25rem .7rem;font-size:.85rem;cursor:pointer;background:transparent;color:var(--global-theme-color,purple);border:1px solid var(--global-theme-color,purple);border-radius:4px}',
+    '.sgbm-dl:hover{background:var(--global-theme-color,purple);color:#fff}',
     '.sgbm-na{padding:2rem;text-align:center;opacity:.6;border:1px dashed currentColor}',
     '.sgbm-h{text-align:center;margin:2rem 0 1rem}',
     '.sgbm-meta p{margin:.4rem 0}',
-    '.sgbm-info{border-left:4px solid var(--global-theme-color,purple);padding:.75rem 1rem;margin:2rem 0 1rem}'
+    '.sgbm-info{padding:.75rem 0;margin:2rem 0 1rem}'
   ].join('');
   document.head.append(el('style', { text: css }));
 
