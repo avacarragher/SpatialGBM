@@ -106,7 +106,7 @@
       img.replaceWith(el('div', { class: 'sgbm-na', text: 'Image not available for this selection.' }));
       btn.remove();
     };
-    f.append(img, btn);
+    f.append(el('div', { class: 'sgbm-imgbox' }, img), btn);
     return f;
   }
   function heading(t) { return el('h3', { class: 'sgbm-h', text: t }); }
@@ -341,10 +341,11 @@
     '.sgbm-cb-list li{padding:.45rem .7rem;cursor:pointer;border-radius:4px}',
     '.sgbm-cb-list li.active{background:rgba(128,128,128,.18)}',
     '.sgbm-cb-list li.sel{font-weight:600}',
-    '.sgbm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:start;margin:1rem 0}',
+    '.sgbm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:stretch;margin:1rem 0}',
     '.sgbm-narrow{max-width:700px;margin-left:auto;margin-right:auto}',
-    '.sgbm-fig{margin:0;text-align:center}',
-    '.sgbm-fig img{display:block;margin:0 auto;max-width:100%;height:auto}',
+    '.sgbm-fig{margin:0;text-align:center;display:flex;flex-direction:column}',
+    '.sgbm-imgbox{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}',
+    '.sgbm-fig img{display:block;margin:0;max-width:100%;height:auto;flex:0 1 auto;min-width:0}',
     '.sgbm-dl{display:block;margin:.4rem auto 0;padding:.25rem .7rem;font-size:.85rem;cursor:pointer;background:transparent;color:var(--global-theme-color,purple);border:1px solid var(--global-theme-color,purple);border-radius:4px}',
     '.sgbm-dl:hover{background:var(--global-theme-color,purple);color:#fff}',
     '.sgbm-na{padding:2rem;text-align:center;opacity:.6;border:1px dashed currentColor}',
@@ -352,8 +353,6 @@
     '#sgbm-app .sgbm-h{font-weight:700}',
     '#sgbm-app .sgbm-grid .sgbm-h,#sgbm-app .sgbm-fig .sgbm-h{margin-top:0}',
     '.sgbm-meta{text-align:center}',
-    '.sgbm-meta p{margin:.4rem 0}',
-    '.sgbm-grid.sgbm-center{align-items:center}',
     '.sgbm-meta p{margin:.4rem 0}',
     '.sgbm-info{padding:.75rem 0;margin:2rem 0 1rem}'
   ].join('');
