@@ -271,7 +271,7 @@
         : s.Cohort === 'ren' ? V2 + '/ren_he_stain/' + id + '.png'
         : V2 + '/sonpatki_he_stain/' + id + '.png';
 
-      const meta = el('div', { class: 'sgbm-meta' }, el('h4', { text: 'Sample ' + id }));
+      const meta = el('div', { class: 'sgbm-meta' }, el('h3', { class: 'sgbm-h', text: 'Sample ' + id }));
       Object.keys(s).filter(function (k) { return k !== 'Cohort'; }).forEach(function (k) {
         const v = (s[k] === '' || s[k] == null) ? '\u2014' : s[k];
         meta.append(el('p', {}, el('strong', { text: k }), ' : ' + v));
@@ -350,6 +350,8 @@
     '.sgbm-dl:hover{background:var(--global-theme-color,purple);color:#fff}',
     '.sgbm-na{padding:2rem;text-align:center;opacity:.6;border:1px dashed currentColor}',
     '.sgbm-h{text-align:center;margin:2rem 0 1rem}',
+    '.sgbm-grid>div>.sgbm-h{margin-top:0}',
+    '.sgbm-meta .sgbm-h{text-align:left}',
     '.sgbm-meta p{margin:.4rem 0}',
     '.sgbm-info{padding:.75rem 0;margin:2rem 0 1rem}'
   ].join('');
