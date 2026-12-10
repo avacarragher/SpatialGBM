@@ -177,25 +177,33 @@ nav: false
   display: none !important;
 }
 
+.ts-wrapper.single .ts-control {
+  position: relative !important;
+  padding-right: 40px !important;
+}
+
 /* Chevron arrow for the Tom Select dropdown */
 .ts-wrapper.single .ts-control::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-top: -6px;
-  right: 16px;
-  border-style: solid;
-  border-width: 0 2px 2px 0;
-  border-color: #666;
-  transform: rotate(45deg);
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 16px !important;
+  left: auto !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin-top: -6px !important;
+  border-style: solid !important;
+  border-width: 0 2px 2px 0 !important;
+  border-color: #666 !important;
+  transform: rotate(45deg) !important;
+  pointer-events: none;
 }
 
 /* Flip it upward when the menu is open */
 .ts-wrapper.single.dropdown-active .ts-control::after {
-  margin-top: -1px;
-  border-width: 0 2px 2px 0;
-  border-color: #666;
-  transform: rotate(225deg);
+  margin-top: -1px !important;
+  transform: rotate(225deg) !important;
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
