@@ -58,96 +58,132 @@ nav: false
   </div>
 </div>
 
-  <style>
-    .regulatory-combined .selector-section {
-      margin: 30px 0;
-    }
-.regulatory-combined .selector-section label,
-.regulatory-combined .selector-section label strong {
-   color: var(--global-text-color) !important;
-  font-weight: bold !important;
-}
+<style>
+  .regulatory-combined .selector-section {
+    margin: 30px 0;
+  }
 
-    .regulatory-combined h3 {
-      text-align: center;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
+  .regulatory-combined .selector-section label,
+  .regulatory-combined .selector-section label strong {
+    color: var(--global-text-color) !important;
+    font-weight: bold !important;
+  }
 
-    .regulatory-combined select {
-      width: 100%;
-      max-width: 600px;
-      padding: 10px;
-      margin: 0 auto 20px;
-      display: block;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      background: white;
-      font-size: 15px;
-    }
+  .regulatory-combined h3 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 18px;
+  }
 
-    .regulatory-combined img {
-      width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
+  /* Dropdown box: applies to TF, Pathway, Drug and Gene */
+  .regulatory-combined .ts-wrapper.single {
+    width: 100%;
+    margin: 0 0 20px;
+  }
 
-    .regulatory-combined .plot-error {
-      text-align: center;
-      color: #a33;
-    }
-.regulatory-combined .download-plot {
-  background-color: #C77DAB;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
-  display: block;
-  margin: 12px auto 20px;
-}
+  .regulatory-combined .ts-wrapper.single .ts-control {
+    position: relative !important;
+    padding: 12px 40px 12px 16px !important;
+    font-size: 1.1rem !important;
+    border: 1px solid #767676 !important;
+    border-radius: 4px !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
 
-.regulatory-combined .download-plot:hover {
-  background-color: #A9578A;
-}
+  /* Chevron arrow */
+  .regulatory-combined .ts-wrapper.single .ts-control::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 16px !important;
+    left: auto !important;
+    width: 7px !important;
+    height: 7px !important;
+    margin-top: -6px !important;
+    border-style: solid !important;
+    border-width: 0 2px 2px 0 !important;
+    border-color: #666 !important;
+    transform: rotate(45deg) !important;
+    pointer-events: none;
+  }
 
-.regulatory-combined .download-plot:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-     .regulatory-combined .category-filter-container {
-      margin: 20px 0;
-    }
+  /* Flip up when open */
+  .regulatory-combined .ts-wrapper.single.dropdown-active .ts-control::after {
+    margin-top: -1px !important;
+    transform: rotate(225deg) !important;
+  }
 
-    .regulatory-combined .category-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
+  /* Open option list sits above the heatmap */
+  .regulatory-combined .ts-dropdown {
+    z-index: 1000;
+  }
 
-    .regulatory-combined .category-filter {
-      background: transparent;
-      color: #555;
-      border: 1px solid #C77DAB;
-      padding: 9px 22px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+  .regulatory-combined img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
 
-    .regulatory-combined .category-filter.active {
-      background: #C77DAB;
-      color: white;
-    }
+  .regulatory-combined .plot-error {
+    text-align: center;
+    color: #a33;
+  }
 
-    .regulatory-combined .selector-section[hidden] {
-      display: none !important;
-    }
-  </style>
+  .regulatory-combined .download-plot {
+    background-color: #C77DAB;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    display: block;
+    margin: 12px auto 20px;
+  }
+
+  .regulatory-combined .download-plot:hover {
+    background-color: #A9578A;
+  }
+
+  .regulatory-combined .download-plot:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .regulatory-combined .category-filter-container {
+    margin: 20px 0;
+  }
+
+  .regulatory-combined .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .regulatory-combined .category-filter {
+    background: transparent;
+    color: #555;
+    border: 1px solid #C77DAB;
+    padding: 9px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .regulatory-combined .category-filter.active {
+    background: #C77DAB;
+    color: white;
+  }
+
+  .regulatory-combined .selector-section[hidden] {
+    display: none !important;
+  }
+</style>
 
 <div class="selector-section" data-category="tf">
     <h3>Transcription Factor (TF) Correlation</h3>
