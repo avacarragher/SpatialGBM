@@ -95,18 +95,18 @@
       setTimeout(function () { URL.revokeObjectURL(objUrl); }, 1000);
     }).catch(function () { window.open(url, '_blank'); });
   }
-  function figure(url, cap) {
+  function figure(url, title, alt) {
+    const label = alt || title || '';
     const f = el('figure', { class: 'sgbm-fig' });
-    const img = el('img', { src: url, alt: cap || '', loading: 'lazy' });
+    if (title) f.append(heading(title));
+    const img = el('img', { src: url, alt: label, loading: 'lazy' });
     const btn = el('button', { type: 'button', class: 'sgbm-dl', text: 'Download image' });
-    btn.addEventListener('click', function () { download(url, fileName(url, cap)); });
+    btn.addEventListener('click', function () { download(url, fileName(url, label)); });
     img.onerror = function () {
       img.replaceWith(el('div', { class: 'sgbm-na', text: 'Image not available for this selection.' }));
       btn.remove();
     };
-    f.append(img);
-    if (cap) f.append(el('figcaption', { text: cap }));
-    f.append(btn);
+    f.append(img, btn);
     return f;
   }
   function heading(t) { return el('h3', { class: 'sgbm-h', text: t }); }
@@ -237,8 +237,8 @@
       }
       const vars = { item: it, id: s['Sample-ID'] };
       if (s.Cohort === 'discovery') {
-        const g = el('div', { class: 'sgbm-grid' });
-        cfg.discovery.forEach(function (p) { g.append(figure(fill(p.url, vars), p.cap)); });
+        const g = el('div', { class: 'sgbm-grid sgbm-center' });
+        cfg.discovery.forEach(function (p) { g.append(figure(fill(p.url, vars), null, p.cap)); });
         out.append(g);
         if (cfg.across) {
           out.append(heading(cfg.across.title));
@@ -271,7 +271,7 @@
         : s.Cohort === 'ren' ? V2 + '/ren_he_stain/' + id + '.png'
         : V2 + '/sonpatki_he_stain/' + id + '.png';
 
-      const meta = el('div', { class: 'sgbm-meta' }, el('h3', { class: 'sgbm-h', text: 'Sample ' + id }));
+      const meta = el('div', { class: 'sgbm-meta' }, heading('Sample ' + id));
       Object.keys(s).filter(function (k) { return k !== 'Cohort'; }).forEach(function (k) {
         const v = (s[k] === '' || s[k] == null) ? '\u2014' : s[k];
         meta.append(el('p', {}, el('strong', { text: k }), ' : ' + v));
@@ -344,14 +344,15 @@
     '.sgbm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:start;margin:1rem 0}',
     '.sgbm-narrow{max-width:700px;margin-left:auto;margin-right:auto}',
     '.sgbm-fig{margin:0;text-align:center}',
-    '.sgbm-fig img{max-width:100%;height:auto}',
-    '.sgbm-fig figcaption{font-size:.9rem;opacity:.75;margin-top:.25rem}',
-    '.sgbm-dl{display:inline-block;margin-top:.4rem;padding:.25rem .7rem;font-size:.85rem;cursor:pointer;background:transparent;color:var(--global-theme-color,purple);border:1px solid var(--global-theme-color,purple);border-radius:4px}',
+    '.sgbm-fig img{display:block;margin:0 auto;max-width:100%;height:auto}',
+    '.sgbm-dl{display:block;margin:.4rem auto 0;padding:.25rem .7rem;font-size:.85rem;cursor:pointer;background:transparent;color:var(--global-theme-color,purple);border:1px solid var(--global-theme-color,purple);border-radius:4px}',
     '.sgbm-dl:hover{background:var(--global-theme-color,purple);color:#fff}',
     '.sgbm-na{padding:2rem;text-align:center;opacity:.6;border:1px dashed currentColor}',
     '.sgbm-h{text-align:center;margin:2rem 0 1rem}',
-    '.sgbm-grid>div>.sgbm-h{margin-top:0}',
-    '.sgbm-meta .sgbm-h{text-align:left}',
+    '#sgbm-app .sgbm-h{font-weight:700}',
+    '#sgbm-app .sgbm-grid .sgbm-h,#sgbm-app .sgbm-fig .sgbm-h{margin-top:0}',
+    '#sgbm-app .sgbm-meta .sgbm-h{text-align:left}',
+    '.sgbm-grid.sgbm-center{align-items:center}',
     '.sgbm-meta p{margin:.4rem 0}',
     '.sgbm-info{padding:.75rem 0;margin:2rem 0 1rem}'
   ].join('');
