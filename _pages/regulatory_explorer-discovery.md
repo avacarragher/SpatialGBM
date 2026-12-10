@@ -133,27 +133,29 @@ nav: false
   }
 
   .regulatory-discovery .download-plot {
-    background-color: #C77DAB;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background-color 0.2s ease;
-    display: block;
-    margin: 12px auto 20px;
-  }
+  background-color: transparent;
+  color: #A722A8;
+  border: 1.5px solid #A722A8;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  display: block;
+  margin: 12px auto 20px;
+}
 
-  .regulatory-discovery .download-plot:hover {
-    background-color: #A9578A;
-  }
+.regulatory-discovery .download-plot:hover {
+  background-color: #A722A8;
+  color: #fff;
+}
 
-  .regulatory-discovery .download-plot:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
+.regulatory-discovery .download-plot:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 
   .regulatory-discovery .category-filter-container {
     margin: 20px 0;
