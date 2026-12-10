@@ -177,6 +177,26 @@ nav: false
   display: none !important;
 }
 
+/* Chevron arrow for the Tom Select dropdown */
+.ts-wrapper.single .ts-control::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  right: 16px;
+  border-style: solid;
+  border-width: 0 2px 2px 0;
+  border-color: #666;
+  transform: rotate(45deg);
+}
+
+/* Flip it upward when the menu is open */
+.ts-wrapper.single.dropdown-active .ts-control::after {
+  margin-top: -1px;
+  border-width: 0 2px 2px 0;
+  border-color: #666;
+  transform: rotate(225deg);
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 <script>
