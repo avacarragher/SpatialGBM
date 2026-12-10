@@ -53,7 +53,7 @@ nav: false
   </p>
 
 
-<label for="metaprogram-select" style="color: var(--global-text-color); font-weight: bold;">
+<label for="metaprogram-select" style="color: var(--global-theme-color,purple); font-weight: bold;">
   <strong>Select a Metaprogram:</strong>
 </label>
 
