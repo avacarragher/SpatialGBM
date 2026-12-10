@@ -28,7 +28,7 @@ nav: false
 <strong>What is this page?</strong> A comparison of biological patterns across multiple brain tumor samples. Select a metaprogram to explore which transcription factors, biological pathways, and predicted drug sensitivities are associated with different cellular states. This helps identify similarities and differences in how cells behave across tumors. No science background is needed.
 
 
-<h3>Key</h3>
+<h3 style="margin-top: 25px;">Key</h3>
 
 <div style="background:rgba(128,128,128,0.08);border-radius:10px;padding:14px 22px;font-size:0.9rem;">
 <ul style="margin:0;padding-left:1.1rem;">
@@ -53,8 +53,9 @@ nav: false
   </p>
 
 
-<label for="metaprogram-select" style="color: var(--global-theme-color,purple); font-weight: bold;">
+<label for="metaprogram-select" style="color: #C511B5 !important; font-weight: bold;">
   <strong>Select a Metaprogram:</strong>
+</label>
 </label>
 
   <select id="metaprogram-select">
@@ -132,7 +133,7 @@ nav: false
 <style>
 .download-plot {
   background-color: transparent;
-  color: #A722A8;
+  color: #C511B5;
   border: 1.5px solid #A722A8;
   padding: 10px 24px;
   border-radius: 6px;
