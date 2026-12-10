@@ -114,32 +114,68 @@
   }
 
   function searchSelect(label, onChange) {
-    const input = el('input', { type: 'search', placeholder: 'Type to filter...' });
-    const sel = el('select');
+    const input = el('input', { type: 'text', placeholder: 'Type to search...', autocomplete: 'off', role: 'combobox' });
+    const list = el('ul', { class: 'sgbm-cb-list', role: 'listbox' });
     const note = el('div', { class: 'sgbm-note' });
-    let items = [];
-    function refresh(keep) {
-      const q = input.value.trim().toLowerCase();
+    let items = [], shown = [], current = '', active = -1, filtering = false;
+
+    function render() {
+      const q = filtering ? input.value.trim().toLowerCase() : '';
       const m = items.filter(function (x) { return x.toLowerCase().includes(q); });
-      const shown = m.slice(0, 500);
-      const prev = keep ? sel.value : null;
-      sel.innerHTML = '';
-      shown.forEach(function (x) { sel.append(new Option(x, x)); });
-      if (prev && shown.includes(prev)) sel.value = prev;
+      shown = m.slice(0, 500);
+      list.innerHTML = '';
+      shown.forEach(function (x) {
+        const li = el('li', { role: 'option', text: x });
+        if (x === current) li.classList.add('sel');
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(x); });
+        list.append(li);
+      });
       note.textContent = m.length > shown.length
         ? 'Showing first ' + shown.length + ' of ' + m.length + ' matches - keep typing to narrow.'
         : m.length + ' available';
-      return sel.value;
+      setActive(filtering ? (shown.length ? 0 : -1) : shown.indexOf(current));
     }
+    function setActive(i) {
+      active = i;
+      Array.prototype.forEach.call(list.children, function (li, k) {
+        li.classList.toggle('active', k === i);
+      });
+      const li = list.children[i];
+      if (!li) return;
+      if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
+      else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
+    }
+    function open() { filtering = false; render(); list.classList.add('open'); setActive(active); }
+    function close() { list.classList.remove('open'); input.value = current; filtering = false; }
+    function choose(x) {
+      const changed = x !== current;
+      current = x;
+      close();
+      input.blur();
+      if (changed) onChange();
+    }
+
+    input.addEventListener('focus', function () { input.select(); open(); });
+    input.addEventListener('blur', close);
     input.addEventListener('input', function () {
-      const before = sel.value;
-      if (refresh(true) !== before) onChange();
+      filtering = true;
+      render();
+      list.classList.add('open');
     });
-    sel.addEventListener('change', onChange);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!list.classList.contains('open')) open(); else setActive(Math.min(shown.length - 1, active + 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(0, active - 1)); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (shown[active]) choose(shown[active]); }
+      else if (e.key === 'Escape') { input.blur(); }
+    });
+
     return {
-      field: field(label, input, sel, note),
-      setItems: function (list) { items = list; input.value = ''; refresh(false); },
-      value: function () { return sel.value; }
+      field: field(label, el('div', { class: 'sgbm-cb' }, input, list), note),
+      setItems: function (arr) {
+        items = arr; current = items[0] || ''; input.value = current; filtering = false; render();
+      },
+      value: function () { return current; }
     };
   }
 
@@ -262,6 +298,14 @@
     '.sgbm-field label{display:block;font-weight:600;color:var(--global-theme-color,purple);margin-bottom:.25rem}',
     '.sgbm-field select,.sgbm-field input{width:100%;padding:.4rem .5rem;margin-bottom:.35rem}',
     '.sgbm-note{font-size:.85rem;opacity:.7;margin:.25rem 0}',
+    '.sgbm-cb{position:relative;margin-bottom:.35rem}',
+    '.sgbm-field .sgbm-cb input{margin-bottom:0;padding-right:2rem}',
+    '.sgbm-cb::after{content:"";position:absolute;right:.8rem;top:50%;width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.6}',
+    '.sgbm-cb-list{display:none;position:absolute;z-index:1000;left:0;right:0;top:100%;max-height:320px;overflow-y:auto;margin:2px 0 0;padding:4px;list-style:none;background:var(--global-bg-color,#fff);color:var(--global-text-color,inherit);border:1px solid rgba(128,128,128,.4);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18)}',
+    '.sgbm-cb-list.open{display:block}',
+    '.sgbm-cb-list li{padding:.45rem .7rem;cursor:pointer;border-radius:4px}',
+    '.sgbm-cb-list li.active{background:rgba(128,128,128,.18)}',
+    '.sgbm-cb-list li.sel{font-weight:600}',
     '.sgbm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:start;margin:1rem 0}',
     '.sgbm-narrow{max-width:700px;margin-left:auto;margin-right:auto}',
     '.sgbm-fig{margin:0;text-align:center}',
