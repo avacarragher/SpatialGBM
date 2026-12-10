@@ -130,22 +130,24 @@ nav: false
     color: #a33;
   }
 
-  .regulatory-validation .download-plot {
-    background-color: #C77DAB;
-    color: white;
-    border: none;
-    padding: 10px 20px;
+   .regulatory-validation .download-plot {
+    background-color: transparent;
+    color: #A722A8;
+    border: 1.5px solid #A722A8;
+    padding: 10px 24px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background-color 0.2s ease;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: background-color 0.2s ease, color 0.2s ease;
     display: block;
     margin: 12px auto 20px;
   }
 
   .regulatory-validation .download-plot:hover {
-    background-color: #A9578A;
+    background-color: #A722A8;
+    color: #fff;
   }
 
   .regulatory-validation .download-plot:disabled {
