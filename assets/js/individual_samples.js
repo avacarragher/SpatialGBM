@@ -351,7 +351,8 @@
     '.sgbm-h{text-align:center;margin:2rem 0 1rem}',
     '#sgbm-app .sgbm-h{font-weight:700}',
     '#sgbm-app .sgbm-grid .sgbm-h,#sgbm-app .sgbm-fig .sgbm-h{margin-top:0}',
-    '#sgbm-app .sgbm-meta .sgbm-h{text-align:left}',
+    '.sgbm-meta{text-align:center}',
+    '.sgbm-meta p{margin:.4rem 0}'
     '.sgbm-grid.sgbm-center{align-items:center}',
     '.sgbm-meta p{margin:.4rem 0}',
     '.sgbm-info{padding:.75rem 0;margin:2rem 0 1rem}'
