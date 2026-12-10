@@ -132,22 +132,24 @@ nav: false
     color: #a33;
   }
 
-  .regulatory-combined .download-plot {
-    background-color: #C77DAB;
-    color: white;
-    border: none;
-    padding: 10px 20px;
+    .regulatory-combined .download-plot {
+    background-color: transparent;
+    color: #A722A8;
+    border: 1.5px solid #A722A8;
+    padding: 10px 24px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background-color 0.2s ease;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: background-color 0.2s ease, color 0.2s ease;
     display: block;
     margin: 12px auto 20px;
   }
 
   .regulatory-combined .download-plot:hover {
-    background-color: #A9578A;
+    background-color: #A722A8;
+    color: #fff;
   }
 
   .regulatory-combined .download-plot:disabled {
@@ -192,7 +194,7 @@ nav: false
       <option>Loading transcription factors...</option>
     </select>
     <img id="combined-tf-plot" alt="Combined TF correlation heatmap">
-    <button class="download-plot" data-plot="combined-tf">Download Image (PNG)</button>
+    <button class="download-plot" data-plot="combined-tf">Download Image </button>
     <p id="combined-tf-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -206,7 +208,7 @@ nav: false
       <option>Loading pathways...</option>
     </select>
     <img id="combined-pathway-plot" alt="Combined pathway correlation heatmap">
-    <button class="download-plot" data-plot="combined-pathway">Download Image (PNG)</button>
+    <button class="download-plot" data-plot="combined-pathway">Download Image </button>
     <p id="combined-pathway-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -220,7 +222,7 @@ nav: false
       <option>Loading drugs...</option>
     </select>
     <img id="combined-drug-plot" alt="Combined drug correlation heatmap">
-    <button class="download-plot" data-plot="combined-drug">Download Image (PNG)</button>
+    <button class="download-plot" data-plot="combined-drug">Download Image </button>
     <p id="combined-drug-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
@@ -234,7 +236,7 @@ nav: false
       <option>Loading genes...</option>
     </select>
     <img id="combined-gene-plot" alt="Combined gene correlation heatmap">
-    <button class="download-plot" data-plot="combined-gene">Download Image (PNG)</button>
+    <button class="download-plot" data-plot="combined-gene">Download Image </button>
     <p id="combined-gene-error" class="plot-error" hidden>
       Heatmap unavailable for this selection.
     </p>
