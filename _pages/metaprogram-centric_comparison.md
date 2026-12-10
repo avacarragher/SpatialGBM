@@ -53,10 +53,7 @@ nav: false
   </p>
 
 
-<label for="metaprogram-select" style="color: #C511B5 !important; font-weight: bold;">
-  <strong>Select a Metaprogram:</strong>
-</label>
-</label>
+<label for="metaprogram-select"><strong style="color: #C511B5 !important;">Select a Metaprogram:</strong></label>
 
   <select id="metaprogram-select">
     <option value="AC">AC</option>
@@ -134,7 +131,7 @@ nav: false
 .download-plot {
   background-color: transparent;
   color: #C511B5;
-  border: 1.5px solid #A722A8;
+  border: 1.5px solid #C511B5;
   padding: 10px 24px;
   border-radius: 6px;
   cursor: pointer;
